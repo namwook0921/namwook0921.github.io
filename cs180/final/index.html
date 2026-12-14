@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Christmas in Berkeley</title>
+<meta name="claude:search" content="Project website for a computer vision class final project that turns real places on a university campus into snowy scenes you can walk into. It shows demo videos, an interactive 360 panorama with a snow and real slider, and a write-up of the method: monocular depth meshes, structure from motion and re-projection. Deep blue and gold page with falling snow, like a project page or blog post.">
+<meta name="description" content="CS 180 final project: walk into a snowy UC Berkeley campus built from one photo and one phone video.">
+<meta property="og:title" content="White Christmas in Berkeley">
+<meta property="og:image" content="media/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0a2550;--navy2:#123a73;--gold:#fdb515;--red:#d9432f;--snow:#f3f6fa;--ink:#0d1b33;--mute:#4a5a75;--line:#d6deea}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,nav,.btn,.tag,figcaption,.k,.lab,table,.step b,.sans{font-family:Archivo,system-ui,sans-serif}
+h1{font-size:clamp(40px,7vw,84px);line-height:.98;font-weight:900;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--gold);display:block;font-size:.62em}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;margin:0 0 18px}
+h3{font-size:22px;line-height:1.2;margin:34px 0 8px;font-weight:800}
+p{margin:0 0 14px}
+a{color:inherit;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+img,video{display:block;max-width:100%;height:auto;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.prose{max-width:720px}
+section{padding:72px 0}
+.dark{background:var(--navy);color:#eef3fb}
+.dark .mute,.dark figcaption{color:#b6c4dc}
+.mute{color:var(--mute)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:rgba(10,37,80,.07);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.dark code{background:rgba(255,255,255,.1)}
+mark.todo{background:#ffe08a;color:#3b2a00;padding:0 4px;border-radius:3px;font-family:Archivo,sans-serif;font-size:.85em;font-weight:700}
+.draftbar{background:var(--red);color:#fff;font:600 14px/1.4 Archivo,sans-serif;text-align:center;padding:8px 16px}
+/* hero */
+header{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:56px 0 64px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero p.lede{font-size:20px;margin:22px 0 18px;color:#dfe7f5}
+.team{font:500 15px/1.5 Archivo,sans-serif;color:#b6c4dc;margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;background:var(--gold);color:var(--navy);border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.herovid{border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.45);width:100%}
+nav{position:sticky;top:0;z-index:5;background:#071c3e;color:#fff}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;color:#cfdaee}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+figure{margin:0}
+figcaption{font-size:14px;line-height:1.45;color:var(--mute);margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+/* demos */
+.demo{background:var(--navy2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.demo img{border-radius:0;aspect-ratio:16/9;object-fit:cover;width:100%}
+.demo div{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.demo h3{margin:0;color:#fff}
+.demo p{margin:0;font-size:15.5px;color:#cfdaee}
+.demo .btn{align-self:flex-start;margin-top:auto}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.02em}
+.tag.gold{background:var(--gold);color:var(--navy)}
+.frame{position:relative;aspect-ratio:16/9;background:#06152d;border-radius:14px;overflow:hidden;margin-top:28px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame button{position:absolute;inset:0;margin:auto;width:max-content;height:max-content}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;border-radius:0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:28px 0}
+.stat .k{font-size:clamp(34px,4.5vw,52px);font-weight:900;line-height:1;color:var(--navy)}
+.dark .stat .k{color:var(--gold)}
+.stat .lab{font-size:14px;line-height:1.35;color:var(--mute);margin-top:6px}
+.dark .stat .lab{color:#b6c4dc}
+/* steps */
+.steps{display:grid;gap:0;counter-reset:s;margin:20px 0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.dark .step{border-color:rgba(255,255,255,.14)}
+.step::before{counter-increment:s;content:counter(s);font:900 20px/44px Archivo,sans-serif;width:44px;height:44px;text-align:center;border-radius:50%;background:var(--gold);color:var(--navy)}
+.step b{display:block;font-size:17px;margin-bottom:2px}
+.step span{font-size:16px}
+/* comparison table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;font-size:14px}
+tr.us td{background:#fff6dc;font-weight:600}
+td.y{color:#1a7a3c;font-weight:700}td.n{color:var(--red);font-weight:700}
+/* compare slider */
+.cmp{position:relative;border-radius:14px;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp img{border-radius:0;width:100%}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--gold);transform:translateX(-50%)}
+.cmp .l,.cmp .r{position:absolute;top:12px;font:800 13px Archivo,sans-serif;background:rgba(10,37,80,.8);color:#fff;padding:4px 10px;border-radius:6px}
+.cmp .l{left:12px}.cmp .r{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.eq{font:600 18px/1.5 ui-monospace,Menlo,monospace;background:var(--navy);color:#fff;padding:14px 18px;border-radius:10px;margin:10px 0 16px;overflow-x:auto}
+.eq em{color:var(--gold);font-style:normal}
+/* iterations */
+.tl{display:grid;gap:0;margin-top:24px}
+.tl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+.tl b{font:800 15px Archivo,sans-serif;color:var(--gold)}
+.tl h4{margin:0 0 4px;font-size:18px}
+.tl p{margin:0;font-size:16px;color:#cfdaee}
+.verdict{font:800 12px Archivo,sans-serif;padding:2px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.kept{background:var(--gold);color:var(--navy)}.dropped{background:var(--red);color:#fff}
+ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}
+.refs li{font-size:15.5px}
+footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,sans-serif}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}section{padding:52px 0}.tl div{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}}
+</style>
+</head>
+<body>
+
+<div class="draftbar">Draft: yellow boxes like <mark class="todo">TODO</mark> are facts we still need to fill in or check before submitting.</div>
+
+<header>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap hero">
+ <div>
+  <h1>White Christmas <span>in Berkeley</span></h1>
+  <p class="lede">It almost never snows in Berkeley. We used one photo, one phone video and the computer vision from CS 180 to build snowy versions of real campus spots that you can walk into, look around in, and throw snowballs at.</p>
+  <div class="team">Namwook Lee · Daniel Shin · Kris Tong · Neeral Bhalgat<br>CS 180/280A Final Project · UC Berkeley · Fall 2026</div>
+  <div class="btns">
+   <a class="btn" href="#demos">Try the demos</a>
+   <a class="btn ghost" href="#video">Watch the video</a>
+   <a class="btn ghost" href="#method">How it works</a>
+  </div>
+ </div>
+ <video class="herovid" src="media/doe-walk.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-label="Walking up the snowy steps of Doe Library"></video>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap scroll">
+ <a href="#idea">The idea</a><a href="#demos">Demos</a><a href="#prior">Prior work</a><a href="#data">Data</a><a href="#method">Photo walk</a><a href="#pano">360 walk</a><a href="#results">Results</a><a href="#credits">Credits</a>
+</div></nav>
+
+<!-- 1. What are you trying to do? -->
+<section id="idea">
+<div class="wrap split">
+ <div class="prose">
+  <h2>What if it snowed on campus?</h2>
+  <p>Berkeley gets snow on the hills maybe once a decade, and almost never on campus. We wanted to see Doe Library, Memorial Glade and the Greek Theatre under a fresh layer of snow, and not as a flat filter on a photo: as a place you can actually step into.</p>
+  <p>So we built a snowy map of campus. Click a landmark and it opens that spot in winter. At Doe Library you can walk up the steps in a snowfall, turn your head, leave footprints and throw snowballs that splat against the columns. On Memorial Glade you can stand in the middle of the lawn and look all the way around in 360°, flipping between the real day we filmed and the snowy version.</p>
+  <p>Everything comes from ordinary inputs: a single photo for each walk, and one 87-second video shot on a phone for the 360. No 3D scanner, no game engine, no hand-modelled buildings.</p>
+ </div>
+ <figure>
+  <img src="media/map.jpg" alt="Illustrated map of the UC Berkeley campus with landmark pins, titled White Christmas in Berkeley" loading="lazy">
+  <figcaption>The entry point: an illustrated campus map. Each pin opens a snowy view of that spot.</figcaption>
+ </figure>
+</div>
+</section>
+
+<!-- Demos -->
+<section id="demos" class="dark">
+<div class="wrap">
+ <h2>Try it</h2>
+ <p class="mute prose">All demos run in the browser with WebGL2 (a recent Chrome, Edge, Firefox or Safari on a laptop works best). Keyboard and mouse controls are shown on each page.</p>
+ <div class="g3" style="margin-top:28px">
+  <article class="demo">
+   <img src="media/doe-snowballs.jpg" alt="Snowballs flying at the Doe Library facade" loading="lazy">
+   <div><span class="tag">From one photo</span><h3>Walk up the Doe Library steps</h3><p>W/S to walk about 10 m, drag to look, click or Space to throw snowballs, V for a 3D character.</p><a class="btn" href="demo/walk/">Open the walk</a></div>
+  </article>
+  <article class="demo">
+   <img src="media/doe360-views.jpg" alt="Two views from the snowy 360 of Memorial Glade" style="object-position:50% 20%" loading="lazy">
+   <div><span class="tag gold">From a phone video</span><h3>Stand in Memorial Glade in 360°</h3><p>Drag to look all the way around, WASD to step about 1.5 m, toggle Snow and Real.</p><a class="btn" href="demo/walk360/">Open the 360</a></div>
+  </article>
+  <article class="demo">
+   <img src="media/greek-walk.jpg" alt="Character walking down the aisle of the snowy Greek Theatre" loading="lazy">
+   <div><span class="tag">From one photo</span><h3>Walk down into the Greek Theatre</h3><p>The camera descends the aisle to the front of the stage, about 21 m.</p><a class="btn" href="demo/greek/">Open the Greek Theatre</a></div>
+  </article>
+ </div>
+ <p class="mute" style="margin-top:22px;font-size:15px">The full campus map with every pin is <mark class="todo">link to the hosted map (repo web/ folder)</mark>.</p>
+ <div class="frame" id="live">
+  <img src="media/pano-snow.jpg" alt="">
+  <button class="btn red" id="load360" type="button">Load the 360 right here (about 4 MB)</button>
+ </div>
+</div>
+</section>
+
+<!-- 2+3. Prior work and what is new -->
+<section id="prior">
+<div class="wrap">
+ <div class="prose">
+  <h2>How this is done today, and what we added</h2>
+  <p>There are two common ways to "see a place in snow". You can <b>edit the image</b>: snow filters, or diffusion models such as FLUX Kontext and Stable Diffusion that repaint a photo. The result can look great, but it is still a single flat picture: move the camera and there is nothing there. Or you can <b>build the 3D scene</b>: photogrammetry, NeRFs and Gaussian splats can re-render a place from new viewpoints, and methods like Instruct-NeRF2NeRF can even restyle them. Those need many carefully shot photos, a GPU and hours of training, and on our footage (one sunny orbit of Doe) our splat attempt came out smeared and full of floaters.</p>
+  <p>Our project sits in between. It is closest to "3D photo" work that lifts a single image into a layered depth mesh, such as Tour Into the Picture, Facebook 3D Photos and 3D Photo Inpainting, and to how Street View stitches many shots into one panorama. What we add is putting these together into something you can <b>walk around and play in</b>, with the snow as part of the 3D scene rather than painted on top:</p>
+  <ul>
+   <li>falling snow, footprints and snowballs that respect the scene's depth (a flake passes behind a lamp post, a footprint shrinks with distance, a snowball lands on the step it hits);</li>
+   <li>snowballs lit by the photo's own brightness around them, so one in the shade of the portico comes out darker and bluer;</li>
+   <li>a 360 that is not taken with a 360 camera: we re-project a walking phone video into one panorama using structure from motion plus monocular depth, which is Project 4's mosaics generalised from rotation to full 3D;</li>
+   <li>snow placed by geometry (up-facing surfaces from depth normals, the ground plane from the camera poses), not by a 2D style transfer.</li>
+  </ul>
+ </div>
+ <div class="scroll" style="margin-top:26px">
+ <table>
+  <thead><tr><th>Approach</th><th>Input</th><th>Can you move?</th><th>Snow is 3D?</th><th>Cost</th></tr></thead>
+  <tbody>
+   <tr><td>Snow filter / diffusion edit</td><td>1 photo</td><td class="n">No</td><td class="n">No, painted on</td><td>Seconds</td></tr>
+   <tr><td>Single-image 3D photo (Facebook 3D Photos, 3D Photo Inpainting)</td><td>1 photo</td><td>A few cm of parallax</td><td class="n">No effects</td><td>Seconds</td></tr>
+   <tr><td>NeRF / Gaussian splat (+ Instruct-NeRF2NeRF)</td><td>100+ photos, GPU</td><td class="y">Freely, if well covered</td><td>Restyled texture</td><td>Hours</td></tr>
+   <tr><td>Street View style panorama</td><td>360 camera</td><td class="n">Jump between spots</td><td class="n">No</td><td>Special camera</td></tr>
+   <tr class="us"><td>Ours, photo walk</td><td>1 photo</td><td>About 10 m forward, limited turning</td><td class="y">Yes: flakes, footprints, snowballs</td><td>About 30 s on a laptop CPU</td></tr>
+   <tr class="us"><td>Ours, 360 walk</td><td>1 phone video</td><td>Full 360°, about 1.5 m steps</td><td class="y">Yes, placed by geometry</td><td>No GPU needed</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="mute" style="font-size:14px;margin-top:10px"><mark class="todo">Check</mark> the prior-work rows against the papers in the references before submitting; they describe the typical use of each method, not a benchmark we ran.</p>
+</div>
+</section>
+
+<!-- 8. Data -->
+<section id="data" class="dark">
+<div class="wrap split">
+ <div class="prose">
+  <h2>Our data</h2>
+  <p>Data decided most of this project. We used three kinds of input:</p>
+  <ul>
+   <li><b>Our own phone video</b> of Memorial Glade and Doe Library (<code>IMG_9458.MOV</code>): 87 s, portrait, sunny, filmed while walking a circle about 3 m across and turning. We cut it into 262 frames at 720×1280. Sun glare washes out the right side of the facade, and people walking by had to be masked out.</li>
+   <li><b>A snowy photo of Doe Library's steps</b>, made by editing a campus photo with a diffusion model. It came with snowflakes painted into it, which we had to remove (they look glued to the walls once the camera moves). <mark class="todo">source photo and how the snowy version was made</mark></li>
+   <li><b>Creative Commons photos and panoramas</b> from Wikimedia Commons and Flickr for the Greek Theatre and the map pins. These are the weakest link: we found no 360 of the Greek Theatre bowl, and the 218 Flickr results whose licences allow edits are mostly concerts shot from other seats.</li>
+  </ul>
+  <p>For the Greek Theatre we tried to stitch several photos with SIFT and RANSAC, as in Project 4. None of 34 candidates matched our main photo, so that scene is built from a single image.</p>
+ </div>
+ <figure>
+  <img src="media/auto-matching-failed.jpg" alt="Grid of wrong feature matches between Greek Theatre photos" loading="lazy">
+  <figcaption>Automatic matching on the Greek Theatre photos: stage rigs, crowds, dusk lighting and repeated columns gave confident but wrong matches.</figcaption>
+ </figure>
+</div>
+</section>
+
+<!-- Method A -->
+<section id="method">
+<div class="wrap">
+ <div class="prose">
+  <h2>Walking into one photo</h2>
+  <p class="mute">Class tie-ins throughout: homographies, SIFT and RANSAC (Project 4), masks and blending (Project 2), warping (Project 3) and diffusion edits (Project 5).</p>
+  <p>Turning in place is a homography, exactly as in our Project 4 mosaics: if the camera only rotates, every pixel moves by the same 3×3 matrix, whatever its depth.</p>
+  <div class="eq">x′ ~ K R K⁻¹ x</div>
+  <p>Walking is different. Once the camera moves by <i>t</i>, where a pixel lands depends on its own depth <i>Z</i>:</p>
+  <div class="eq">x′ ~ K (R <em>Z</em> K⁻¹x + t)</div>
+  <p>Step one metre sideways and a lamp post 12 m away shifts much more on screen than the facade 28 m away. That difference is parallax, and no single warp can produce it. So we need a depth for every pixel, and we let the GPU project a mesh built from it.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><div><b>Estimate depth</b><span>Depth Anything V2 gives relative depth for every pixel. Two hand-picked anchors (steps about 15 m away, facade about 28 m) turn it into metres.</span></div></div>
+  <div class="step"><div><b>Build a front mesh that tears</b><span>Each pixel becomes a 3D vertex at its depth. Triangles that span a big depth jump are dropped, so lamp posts come away from the wall instead of stretching into it.</span></div></div>
+  <div class="step"><div><b>Add a background layer behind it</b><span>A smooth second layer sits just behind, with the lamp posts removed and inpainted. The z-buffer shows it only through the front layer's holes, so you see what was "behind" things.</span></div></div>
+  <div class="step"><div><b>Render, walk and play in WebGL2</b><span>The GPU re-projects every vertex with its own depth each frame, so parallax comes for free. Snowflakes, footprints and snowballs live in the same 3D space.</span></div></div>
+ </div>
+ <div class="g5">
+  <figure><img src="media/orig.jpg" alt="Snowy photo of Doe Library" loading="lazy"><figcaption>1. Input photo</figcaption></figure>
+  <figure><img src="media/depth.jpg" alt="Depth map of the photo" loading="lazy"><figcaption>2. Estimated depth</figcaption></figure>
+  <figure><img src="media/front_only.jpg" alt="Front layer with tears around a lamp post" loading="lazy"><figcaption>3. Front layer alone: holes where depth jumps</figcaption></figure>
+  <figure><img src="media/bg_only.jpg" alt="Blurry background layer without lamp posts" loading="lazy"><figcaption>4. Background layer: no lamp posts, no holes</figcaption></figure>
+  <figure><img src="media/composite.jpg" alt="Both layers composited" loading="lazy"><figcaption>5. Both together</figcaption></figure>
+ </div>
+
+ <div class="split" style="margin-top:48px">
+  <div class="prose">
+   <h3>Snow that belongs to the scene</h3>
+   <p>Because the scene has depth, the effects can too. Flakes pass behind lamp posts. Footprints are projected through the original camera, so far ones shrink and squash like the steps around them. Snowballs fly to the 3D point you click, are lit by the photo's own brightness around them, and stick where they land.</p>
+   <p>The catch: one photo only covers about 62°, so you can only turn a little before running out of picture. That limit is what pushed us to a full 360.</p>
+  </div>
+  <figure>
+   <video src="media/doe-snowballs.mp4" poster="media/doe-snowballs.jpg" controls muted loop playsinline preload="none"></video>
+   <figcaption>Snowballs at Doe: depth-tested, lit by the photo around them, and left stuck where they land.</figcaption>
+  </figure>
+ </div>
+</div>
+</section>
+
+<!-- Method B -->
+<section id="pano" class="dark">
+<div class="wrap">
+ <div class="prose">
+  <h2>A full 360 from a phone video</h2>
+  <p>A panorama normally needs the camera to rotate about one point; that is what makes Project 4's homographies work. Holding a phone while walking breaks that: our camera moved along a 3 m circle, so neighbouring frames see the scene from different places and a plain mosaic ghosts and doubles. Instead we recover where every frame was taken, give every pixel a depth, and move all of them to one shared viewpoint.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="k">201/262</div><div class="lab">frames posed by structure from motion (COLMAP)</div></div>
+  <div class="stat"><div class="k">1.9%</div><div class="lab">median depth error after fitting to the 3D points (90th percentile 9.5%)</div></div>
+  <div class="stat"><div class="k">139</div><div class="lab">frames re-projected into the final 4096×2048 panorama</div></div>
+  <div class="stat"><div class="k">1.45 m</div><div class="lab">assumed phone height that sets the metric scale (1 SfM unit ≈ 2.25 m)</div></div>
+ </div>
+ <div class="steps">
+  <div class="step"><div><b>Camera poses</b><span>Structure from motion (COLMAP) matches SIFT features across frames, rejects outliers with RANSAC, and recovers where each frame was taken plus a sparse 3D point cloud.</span></div></div>
+  <div class="step"><div><b>Depth in metres</b><span>Monocular depth is only right up to scale and shift, and differs frame to frame. We fit <code>1/z = a·d + b</code> per frame to the SfM points, which puts every frame in the same metric world.</span></div></div>
+  <div class="step"><div><b>Re-project into one panorama</b><span>Every pixel is lifted to 3D with its depth and projected into one equirectangular image seen from the centre of the circle. This is Project 4's mosaic with a homography replaced by full 3D re-projection, so it works even though the camera moved. Person masks (YOLO) and robust blending keep passers-by and ghosts out.</span></div></div>
+  <div class="step"><div><b>Add snow by geometry</b><span>Snow goes where it would really settle: on the ground (found from the camera poses) and on ledges whose depth normals point up. The sky becomes overcast.</span></div></div>
+ </div>
+ <figure style="margin-top:28px">
+  <div class="cmp" id="cmp">
+   <img src="media/pano-real.jpg" alt="Real panorama of Memorial Glade and Doe Library on a sunny day" loading="lazy">
+   <div class="top"><img src="media/pano-snow.jpg" alt="The same panorama with snow" loading="lazy"></div>
+   <div class="bar"></div><span class="l">Real</span><span class="r">Snow</span>
+   <input type="range" min="0" max="100" value="50" aria-label="Slide between the real and snowy panorama">
+  </div>
+  <figcaption>The whole 360 unrolled. Drag to compare the real stitched panorama with the snowy one. Doe Library is in the middle; the Campanile is to the right.</figcaption>
+ </figure>
+</div>
+</section>
+
+<!-- Results -->
+<section id="results">
+<div class="wrap">
+ <h2 id="video">Results</h2>
+ <div class="frame" style="margin:0 0 28px;aspect-ratio:16/9"><p style="position:absolute;inset:0;margin:auto;height:max-content;text-align:center;color:#cfdaee;font:600 16px Archivo,sans-serif;padding:0 20px"><mark class="todo">Embed the ~1 min demo video from the presentation here (YouTube embed or media/demo.mp4)</mark></p></div>
+ <div class="g2">
+  <figure><video src="media/doe-walk.mp4" poster="media/hero.jpg" controls muted loop playsinline preload="none"></video><figcaption>Doe Library walk: walking up the steps, turning and backing up. Note how the near lamp post slides faster than the facade.</figcaption></figure>
+  <figure><video src="media/greek-walk.mp4" poster="media/greek-walk.jpg" controls muted loop playsinline preload="none"></video><figcaption>Greek Theatre: one Creative Commons photo, levelled with a homography (the stage columns set a 14.6° tilt), snow from depth normals, and a walk down the aisle.</figcaption></figure>
+  <figure><img src="media/doe360-views.jpg" alt="Two perspective views from inside the snowy 360" loading="lazy"><figcaption>Two views from inside the 360: Doe Library, and the Campanile across the Glade.</figcaption></figure>
+  <figure><img src="media/map-scene.jpg" alt="Snowy aerial view from the top of the Campanile with a mini map" loading="lazy"><figcaption>A map pin opened: the view from the Campanile with a FLUX Kontext snow edit and falling snow. Source panorama by Daniel Koenig (CC BY-SA 4.0).</figcaption></figure>
+ </div>
+
+ <div class="prose" style="margin-top:48px">
+  <h3>How we measured success</h3>
+  <p>Our goal was a scene that feels like a place, so we judged it visually from fixed viewpoints after every change: no tears, smears or doubled objects, and snow sitting on surfaces. Where we could measure, we did: 201 of 262 video frames posed, 1.9% median depth error against the SfM points, and every demo running live in a browser.</p>
+ </div>
+</div>
+</section>
+
+<!-- Credits -->
+<section id="credits" class="dark">
+<div class="wrap split">
+ <div class="prose">
+  <h2>Credits</h2>
+  <p><b>Assets.</b> Greek Theatre photo "Hearst Greek Theatre (Berkeley, CA).JPG" by Sanfranman59, Wikimedia Commons, CC BY-SA 3.0 (levelled, depth-meshed and recoloured; our derivative is shared under the same licence). Campanile panorama by Daniel Koenig, CC BY-SA 4.0. Other map panoramas: <mark class="todo">list from credits.json</mark>. 3D character: Quaternius Universal Animation Library (CC0). three.js r147 (MIT).</p>
+ </div>
+ <div class="prose">
+  <h2>References</h2>
+  <ol class="refs">
+   <li>Horry, Anjyo, Arai. <a href="https://dl.acm.org/doi/10.1145/258734.258854">Tour Into the Picture</a>. SIGGRAPH 1997.</li>
+   <li>Shade, Gortler, He, Szeliski. <a href="https://dl.acm.org/doi/10.1145/280814.280882">Layered Depth Images</a>. SIGGRAPH 1998.</li>
+   <li>Shih, Su, Kopf, Huang. <a href="https://shihmengli.github.io/3D-Photo-Inpainting/">3D Photography using Context-aware Layered Depth Inpainting</a>. CVPR 2020.</li>
+   <li>Kopf et al. <a href="https://arxiv.org/abs/2008.12298">One Shot 3D Photography</a>. SIGGRAPH 2020.</li>
+   <li>Yang et al. <a href="https://depth-anything-v2.github.io/">Depth Anything V2</a>. NeurIPS 2024.</li>
+   <li>Schönberger, Frahm. <a href="https://colmap.github.io/">Structure-from-Motion Revisited</a> (COLMAP). CVPR 2016.</li>
+   <li>Brown, Lowe. <a href="https://link.springer.com/article/10.1007/s11263-006-0002-3">Automatic Panoramic Image Stitching using Invariant Features</a>. IJCV 2007.</li>
+   <li>Kerbl et al. <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a>. SIGGRAPH 2023.</li>
+   <li>Haque et al. <a href="https://instruct-nerf2nerf.github.io/">Instruct-NeRF2NeRF</a>. ICCV 2023.</li>
+   <li>Black Forest Labs. <a href="https://bfl.ai/models/flux-kontext">FLUX.1 Kontext</a>. 2025.</li>
+   <li>Fearing. <a href="https://dl.acm.org/doi/10.1145/344779.344809">Computer Modelling of Fallen Snow</a>. SIGGRAPH 2000.</li>
+  </ol>
+  <p class="mute" style="font-size:14px"><mark class="todo">Check each reference and link before submitting.</mark></p>
+ </div>
+</div>
+</section>
+
+<footer><div class="wrap">White Christmas in Berkeley · CS 180/280A Final Project, UC Berkeley, Fall 2026 · <a href="#top" onclick="scrollTo(0,0);return false">Back to top</a></div></footer>
+
+<script>
+{
+ // compare slider
+ const c=document.getElementById('cmp'),r=c.querySelector('input');
+ const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
+ // load 360 inline
+ document.getElementById('load360').addEventListener('click',()=>{
+  const f=document.getElementById('live');f.innerHTML='<iframe src="demo/walk360/" title="Memorial Glade 360 demo" allow="fullscreen"></iframe>';
+ });
+ // hero snow
+ const cv=document.getElementById('snow'),x=cv.getContext('2d');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let W,H,fl=[];const rs=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;fl=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.6+.3,p:Math.random()*6}))};
+  const ro=new ResizeObserver(rs);ro.observe(cv);
+  const tick=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';for(const f of fl){f.y+=f.s*f.r*.5;f.x+=Math.sin(t/1500+f.p)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+ }
+}
+</script>
+</body>
+</html>

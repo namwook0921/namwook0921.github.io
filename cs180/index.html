@@ -68,6 +68,7 @@
   .br   { --app: #000; }
   .x    { --app: #000; }
   .snap { --app: #e6c800; }
+  .xmas { --app: #003262; }
   @media (prefers-color-scheme: dark) { .br, .x { --app: #f2f2f2; } }
 
   .appicon {
@@ -84,6 +85,7 @@
   .br .appicon   { background: #000; }
   .x .appicon    { background: #000; }
   .snap .appicon { background: #fffc00; color: #000; }
+  .xmas .appicon { background: #003262; }
   @media (prefers-color-scheme: dark) { .br .appicon, .x .appicon { box-shadow: inset 0 0 0 1px #3a3d42; } }
 
   .apps { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: -.4rem 0 1.4rem; }
@@ -147,6 +149,8 @@
     <span class="x"><a class="appicon" href="proj3/" aria-label="X — open project"><b>𝕏</b></a></span>
     <span class="arrow">→</span>
     <span class="snap"><a class="appicon" href="proj4/" aria-label="Snapchat — open project"><svg viewBox="0 0 24 24"><path d="M12 3.5c-3 0-5 2.2-5 5.2v2.2l-1.5.8c-.5.3-.3.8.2 1l1.3.3c-.5 1.5-1.6 2.6-3.1 3.1 0 .8 1.5 1 2.5 1.2l.5 1h1.5c1 0 2 1 3.6 1s2.6-1 3.6-1h1.5l.5-1c1-.2 2.5-.4 2.5-1.2-1.5-.5-2.6-1.6-3.1-3.1l1.3-.3c.5-.2.7-.7.2-1l-1.5-.8V8.7c0-3-2-5.2-5-5.2z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></a></span>
+    <span class="arrow">→</span>
+    <span class="xmas"><a class="appicon" href="final/" aria-label="Final project — open project"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></a></span>
   </div>
   <ul class="projects">
     <li class="fb">
@@ -201,6 +205,17 @@
       <div class="title"><a href="proj4/">Image Warping and Mosaicing</a></div>
       <p class="desc">
         Part A: homographies, rectification, and image mosaics. Part B: automatic stitching with Harris corners, feature matching, and RANSAC.
+      </p>
+      </div>
+    </li>
+    <li class="xmas">
+      <a class="appicon" href="final/" aria-label="Final project — open project"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></a>
+      <div>
+      <div class="no">Final Project</div>
+      <div class="title"><a href="final/">White Christmas in Berkeley</a></div>
+      <p class="desc">
+        Walk into a snowy UC Berkeley campus built from one photo and one phone video: depth meshes,
+        structure from motion, and a full 360 of Memorial Glade. With Daniel Shin, Kris Tong and Neeral Bhalgat.
       </p>
       </div>
     </li>
