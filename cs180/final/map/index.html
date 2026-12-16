@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html>
 <head>
@@ -7,677 +6,14 @@
 <title>White Christmas in Berkeley</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap">
-<style>/* leaflet 1.9.4 (BSD-2) */
-/* required styles */
-
-.leaflet-pane,
-.leaflet-tile,
-.leaflet-marker-icon,
-.leaflet-marker-shadow,
-.leaflet-tile-container,
-.leaflet-pane > svg,
-.leaflet-pane > canvas,
-.leaflet-zoom-box,
-.leaflet-image-layer,
-.leaflet-layer {
-	position: absolute;
-	left: 0;
-	top: 0;
-	}
-.leaflet-container {
-	overflow: hidden;
-	}
-.leaflet-tile,
-.leaflet-marker-icon,
-.leaflet-marker-shadow {
-	-webkit-user-select: none;
-	   -moz-user-select: none;
-	        user-select: none;
-	  -webkit-user-drag: none;
-	}
-/* Prevents IE11 from highlighting tiles in blue */
-.leaflet-tile::selection {
-	background: transparent;
-}
-/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
-.leaflet-safari .leaflet-tile {
-	image-rendering: -webkit-optimize-contrast;
-	}
-/* hack that prevents hw layers "stretching" when loading new tiles */
-.leaflet-safari .leaflet-tile-container {
-	width: 1600px;
-	height: 1600px;
-	-webkit-transform-origin: 0 0;
-	}
-.leaflet-marker-icon,
-.leaflet-marker-shadow {
-	display: block;
-	}
-/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
-/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
-.leaflet-container .leaflet-overlay-pane svg {
-	max-width: none !important;
-	max-height: none !important;
-	}
-.leaflet-container .leaflet-marker-pane img,
-.leaflet-container .leaflet-shadow-pane img,
-.leaflet-container .leaflet-tile-pane img,
-.leaflet-container img.leaflet-image-layer,
-.leaflet-container .leaflet-tile {
-	max-width: none !important;
-	max-height: none !important;
-	width: auto;
-	padding: 0;
-	}
-
-.leaflet-container img.leaflet-tile {
-	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
-	mix-blend-mode: plus-lighter;
-}
-
-.leaflet-container.leaflet-touch-zoom {
-	-ms-touch-action: pan-x pan-y;
-	touch-action: pan-x pan-y;
-	}
-.leaflet-container.leaflet-touch-drag {
-	-ms-touch-action: pinch-zoom;
-	/* Fallback for FF which doesn't support pinch-zoom */
-	touch-action: none;
-	touch-action: pinch-zoom;
-}
-.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
-	-ms-touch-action: none;
-	touch-action: none;
-}
-.leaflet-container {
-	-webkit-tap-highlight-color: transparent;
-}
-.leaflet-container a {
-	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
-}
-.leaflet-tile {
-	filter: inherit;
-	visibility: hidden;
-	}
-.leaflet-tile-loaded {
-	visibility: inherit;
-	}
-.leaflet-zoom-box {
-	width: 0;
-	height: 0;
-	-moz-box-sizing: border-box;
-	     box-sizing: border-box;
-	z-index: 800;
-	}
-/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
-.leaflet-overlay-pane svg {
-	-moz-user-select: none;
-	}
-
-.leaflet-pane         { z-index: 400; }
-
-.leaflet-tile-pane    { z-index: 200; }
-.leaflet-overlay-pane { z-index: 400; }
-.leaflet-shadow-pane  { z-index: 500; }
-.leaflet-marker-pane  { z-index: 600; }
-.leaflet-tooltip-pane   { z-index: 650; }
-.leaflet-popup-pane   { z-index: 700; }
-
-.leaflet-map-pane canvas { z-index: 100; }
-.leaflet-map-pane svg    { z-index: 200; }
-
-.leaflet-vml-shape {
-	width: 1px;
-	height: 1px;
-	}
-.lvml {
-	behavior: url(#default#VML);
-	display: inline-block;
-	position: absolute;
-	}
-
-
-/* control positioning */
-
-.leaflet-control {
-	position: relative;
-	z-index: 800;
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
-	pointer-events: auto;
-	}
-.leaflet-top,
-.leaflet-bottom {
-	position: absolute;
-	z-index: 1000;
-	pointer-events: none;
-	}
-.leaflet-top {
-	top: 0;
-	}
-.leaflet-right {
-	right: 0;
-	}
-.leaflet-bottom {
-	bottom: 0;
-	}
-.leaflet-left {
-	left: 0;
-	}
-.leaflet-control {
-	float: left;
-	clear: both;
-	}
-.leaflet-right .leaflet-control {
-	float: right;
-	}
-.leaflet-top .leaflet-control {
-	margin-top: 10px;
-	}
-.leaflet-bottom .leaflet-control {
-	margin-bottom: 10px;
-	}
-.leaflet-left .leaflet-control {
-	margin-left: 10px;
-	}
-.leaflet-right .leaflet-control {
-	margin-right: 10px;
-	}
-
-
-/* zoom and fade animations */
-
-.leaflet-fade-anim .leaflet-popup {
-	opacity: 0;
-	-webkit-transition: opacity 0.2s linear;
-	   -moz-transition: opacity 0.2s linear;
-	        transition: opacity 0.2s linear;
-	}
-.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
-	opacity: 1;
-	}
-.leaflet-zoom-animated {
-	-webkit-transform-origin: 0 0;
-	    -ms-transform-origin: 0 0;
-	        transform-origin: 0 0;
-	}
-svg.leaflet-zoom-animated {
-	will-change: transform;
-}
-
-.leaflet-zoom-anim .leaflet-zoom-animated {
-	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
-	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
-	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
-	}
-.leaflet-zoom-anim .leaflet-tile,
-.leaflet-pan-anim .leaflet-tile {
-	-webkit-transition: none;
-	   -moz-transition: none;
-	        transition: none;
-	}
-
-.leaflet-zoom-anim .leaflet-zoom-hide {
-	visibility: hidden;
-	}
-
-
-/* cursors */
-
-.leaflet-interactive {
-	cursor: pointer;
-	}
-.leaflet-grab {
-	cursor: -webkit-grab;
-	cursor:    -moz-grab;
-	cursor:         grab;
-	}
-.leaflet-crosshair,
-.leaflet-crosshair .leaflet-interactive {
-	cursor: crosshair;
-	}
-.leaflet-popup-pane,
-.leaflet-control {
-	cursor: auto;
-	}
-.leaflet-dragging .leaflet-grab,
-.leaflet-dragging .leaflet-grab .leaflet-interactive,
-.leaflet-dragging .leaflet-marker-draggable {
-	cursor: move;
-	cursor: -webkit-grabbing;
-	cursor:    -moz-grabbing;
-	cursor:         grabbing;
-	}
-
-/* marker & overlays interactivity */
-.leaflet-marker-icon,
-.leaflet-marker-shadow,
-.leaflet-image-layer,
-.leaflet-pane > svg path,
-.leaflet-tile-container {
-	pointer-events: none;
-	}
-
-.leaflet-marker-icon.leaflet-interactive,
-.leaflet-image-layer.leaflet-interactive,
-.leaflet-pane > svg path.leaflet-interactive,
-svg.leaflet-image-layer.leaflet-interactive path {
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
-	pointer-events: auto;
-	}
-
-/* visual tweaks */
-
-.leaflet-container {
-	background: #ddd;
-	outline-offset: 1px;
-	}
-.leaflet-container a {
-	color: #0078A8;
-	}
-.leaflet-zoom-box {
-	border: 2px dotted #38f;
-	background: rgba(255,255,255,0.5);
-	}
-
-
-/* general typography */
-.leaflet-container {
-	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-	font-size: 12px;
-	font-size: 0.75rem;
-	line-height: 1.5;
-	}
-
-
-/* general toolbar styles */
-
-.leaflet-bar {
-	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
-	border-radius: 4px;
-	}
-.leaflet-bar a {
-	background-color: #fff;
-	border-bottom: 1px solid #ccc;
-	width: 26px;
-	height: 26px;
-	line-height: 26px;
-	display: block;
-	text-align: center;
-	text-decoration: none;
-	color: black;
-	}
-.leaflet-bar a,
-.leaflet-control-layers-toggle {
-	background-position: 50% 50%;
-	background-repeat: no-repeat;
-	display: block;
-	}
-.leaflet-bar a:hover,
-.leaflet-bar a:focus {
-	background-color: #f4f4f4;
-	}
-.leaflet-bar a:first-child {
-	border-top-left-radius: 4px;
-	border-top-right-radius: 4px;
-	}
-.leaflet-bar a:last-child {
-	border-bottom-left-radius: 4px;
-	border-bottom-right-radius: 4px;
-	border-bottom: none;
-	}
-.leaflet-bar a.leaflet-disabled {
-	cursor: default;
-	background-color: #f4f4f4;
-	color: #bbb;
-	}
-
-.leaflet-touch .leaflet-bar a {
-	width: 30px;
-	height: 30px;
-	line-height: 30px;
-	}
-.leaflet-touch .leaflet-bar a:first-child {
-	border-top-left-radius: 2px;
-	border-top-right-radius: 2px;
-	}
-.leaflet-touch .leaflet-bar a:last-child {
-	border-bottom-left-radius: 2px;
-	border-bottom-right-radius: 2px;
-	}
-
-/* zoom control */
-
-.leaflet-control-zoom-in,
-.leaflet-control-zoom-out {
-	font: bold 18px 'Lucida Console', Monaco, monospace;
-	text-indent: 1px;
-	}
-
-.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
-	font-size: 22px;
-	}
-
-
-/* layers control */
-
-.leaflet-control-layers {
-	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-	background: #fff;
-	border-radius: 5px;
-	}
-.leaflet-control-layers-toggle {
-	background-image: url(images/layers.png);
-	width: 36px;
-	height: 36px;
-	}
-.leaflet-retina .leaflet-control-layers-toggle {
-	background-image: url(images/layers-2x.png);
-	background-size: 26px 26px;
-	}
-.leaflet-touch .leaflet-control-layers-toggle {
-	width: 44px;
-	height: 44px;
-	}
-.leaflet-control-layers .leaflet-control-layers-list,
-.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
-	display: none;
-	}
-.leaflet-control-layers-expanded .leaflet-control-layers-list {
-	display: block;
-	position: relative;
-	}
-.leaflet-control-layers-expanded {
-	padding: 6px 10px 6px 6px;
-	color: #333;
-	background: #fff;
-	}
-.leaflet-control-layers-scrollbar {
-	overflow-y: scroll;
-	overflow-x: hidden;
-	padding-right: 5px;
-	}
-.leaflet-control-layers-selector {
-	margin-top: 2px;
-	position: relative;
-	top: 1px;
-	}
-.leaflet-control-layers label {
-	display: block;
-	font-size: 13px;
-	font-size: 1.08333em;
-	}
-.leaflet-control-layers-separator {
-	height: 0;
-	border-top: 1px solid #ddd;
-	margin: 5px -10px 5px -6px;
-	}
-
-/* Default icon URLs */
-.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
-	background-image: url(images/marker-icon.png);
-	}
-
-
-/* attribution and scale controls */
-
-.leaflet-container .leaflet-control-attribution {
-	background: #fff;
-	background: rgba(255, 255, 255, 0.8);
-	margin: 0;
-	}
-.leaflet-control-attribution,
-.leaflet-control-scale-line {
-	padding: 0 5px;
-	color: #333;
-	line-height: 1.4;
-	}
-.leaflet-control-attribution a {
-	text-decoration: none;
-	}
-.leaflet-control-attribution a:hover,
-.leaflet-control-attribution a:focus {
-	text-decoration: underline;
-	}
-.leaflet-attribution-flag {
-	display: inline !important;
-	vertical-align: baseline !important;
-	width: 1em;
-	height: 0.6669em;
-	}
-.leaflet-left .leaflet-control-scale {
-	margin-left: 5px;
-	}
-.leaflet-bottom .leaflet-control-scale {
-	margin-bottom: 5px;
-	}
-.leaflet-control-scale-line {
-	border: 2px solid #777;
-	border-top: none;
-	line-height: 1.1;
-	padding: 2px 5px 1px;
-	white-space: nowrap;
-	-moz-box-sizing: border-box;
-	     box-sizing: border-box;
-	background: rgba(255, 255, 255, 0.8);
-	text-shadow: 1px 1px #fff;
-	}
-.leaflet-control-scale-line:not(:first-child) {
-	border-top: 2px solid #777;
-	border-bottom: none;
-	margin-top: -2px;
-	}
-.leaflet-control-scale-line:not(:first-child):not(:last-child) {
-	border-bottom: 2px solid #777;
-	}
-
-.leaflet-touch .leaflet-control-attribution,
-.leaflet-touch .leaflet-control-layers,
-.leaflet-touch .leaflet-bar {
-	box-shadow: none;
-	}
-.leaflet-touch .leaflet-control-layers,
-.leaflet-touch .leaflet-bar {
-	border: 2px solid rgba(0,0,0,0.2);
-	background-clip: padding-box;
-	}
-
-
-/* popup */
-
-.leaflet-popup {
-	position: absolute;
-	text-align: center;
-	margin-bottom: 20px;
-	}
-.leaflet-popup-content-wrapper {
-	padding: 1px;
-	text-align: left;
-	border-radius: 12px;
-	}
-.leaflet-popup-content {
-	margin: 13px 24px 13px 20px;
-	line-height: 1.3;
-	font-size: 13px;
-	font-size: 1.08333em;
-	min-height: 1px;
-	}
-.leaflet-popup-content p {
-	margin: 17px 0;
-	margin: 1.3em 0;
-	}
-.leaflet-popup-tip-container {
-	width: 40px;
-	height: 20px;
-	position: absolute;
-	left: 50%;
-	margin-top: -1px;
-	margin-left: -20px;
-	overflow: hidden;
-	pointer-events: none;
-	}
-.leaflet-popup-tip {
-	width: 17px;
-	height: 17px;
-	padding: 1px;
-
-	margin: -10px auto 0;
-	pointer-events: auto;
-
-	-webkit-transform: rotate(45deg);
-	   -moz-transform: rotate(45deg);
-	    -ms-transform: rotate(45deg);
-	        transform: rotate(45deg);
-	}
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-	background: white;
-	color: #333;
-	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
-	}
-.leaflet-container a.leaflet-popup-close-button {
-	position: absolute;
-	top: 0;
-	right: 0;
-	border: none;
-	text-align: center;
-	width: 24px;
-	height: 24px;
-	font: 16px/24px Tahoma, Verdana, sans-serif;
-	color: #757575;
-	text-decoration: none;
-	background: transparent;
-	}
-.leaflet-container a.leaflet-popup-close-button:hover,
-.leaflet-container a.leaflet-popup-close-button:focus {
-	color: #585858;
-	}
-.leaflet-popup-scrolled {
-	overflow: auto;
-	}
-
-.leaflet-oldie .leaflet-popup-content-wrapper {
-	-ms-zoom: 1;
-	}
-.leaflet-oldie .leaflet-popup-tip {
-	width: 24px;
-	margin: 0 auto;
-
-	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
-	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
-	}
-
-.leaflet-oldie .leaflet-control-zoom,
-.leaflet-oldie .leaflet-control-layers,
-.leaflet-oldie .leaflet-popup-content-wrapper,
-.leaflet-oldie .leaflet-popup-tip {
-	border: 1px solid #999;
-	}
-
-
-/* div icon */
-
-.leaflet-div-icon {
-	background: #fff;
-	border: 1px solid #666;
-	}
-
-
-/* Tooltip */
-/* Base styles for the element that has a tooltip */
-.leaflet-tooltip {
-	position: absolute;
-	padding: 6px;
-	background-color: #fff;
-	border: 1px solid #fff;
-	border-radius: 3px;
-	color: #222;
-	white-space: nowrap;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	pointer-events: none;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
-	}
-.leaflet-tooltip.leaflet-interactive {
-	cursor: pointer;
-	pointer-events: auto;
-	}
-.leaflet-tooltip-top:before,
-.leaflet-tooltip-bottom:before,
-.leaflet-tooltip-left:before,
-.leaflet-tooltip-right:before {
-	position: absolute;
-	pointer-events: none;
-	border: 6px solid transparent;
-	background: transparent;
-	content: "";
-	}
-
-/* Directions */
-
-.leaflet-tooltip-bottom {
-	margin-top: 6px;
-}
-.leaflet-tooltip-top {
-	margin-top: -6px;
-}
-.leaflet-tooltip-bottom:before,
-.leaflet-tooltip-top:before {
-	left: 50%;
-	margin-left: -6px;
-	}
-.leaflet-tooltip-top:before {
-	bottom: 0;
-	margin-bottom: -12px;
-	border-top-color: #fff;
-	}
-.leaflet-tooltip-bottom:before {
-	top: 0;
-	margin-top: -12px;
-	margin-left: -6px;
-	border-bottom-color: #fff;
-	}
-.leaflet-tooltip-left {
-	margin-left: -6px;
-}
-.leaflet-tooltip-right {
-	margin-left: 6px;
-}
-.leaflet-tooltip-left:before,
-.leaflet-tooltip-right:before {
-	top: 50%;
-	margin-top: -6px;
-	}
-.leaflet-tooltip-left:before {
-	right: 0;
-	margin-right: -12px;
-	border-left-color: #fff;
-	}
-.leaflet-tooltip-right:before {
-	left: 0;
-	margin-left: -12px;
-	border-right-color: #fff;
-	}
-
-/* Printing */
-
-@media print {
-	/* Prevent printers from removing background-images of controls. */
-	.leaflet-control {
-		-webkit-print-color-adjust: exact;
-		print-color-adjust: exact;
-		}
-	}
-</style>
-<script src="vendor/leaflet-1.9.4.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   /* travel-poster palette: Cal blue and gold, plus a poster red */
   :root { --navy: #1d3557; --blue: #2c5aa0; --sky: #6d9bd6; --red: #d8432e; --gold: #f6bf26; --cream: #fbf1d9;
           --green: #6aa84f; --ink: #1d3557; --muted: #5d6b80; --line: #e4d7b8; }
   html, body { margin: 0; height: 100%; font-family: Archivo, system-ui, sans-serif; background: var(--blue); color: var(--ink); }
   #map { position: absolute; inset: 0; background: var(--blue); }
-  #map .leaflet-control-attribution { background: #fbf1d9cc; font-size: 10px; }
   #grain { position: absolute; inset: 0; z-index: 450; pointer-events: none; mix-blend-mode: multiply; opacity: .35; }
   #mapsnow { position: absolute; inset: 0; pointer-events: none; z-index: 500; }
 
@@ -697,6 +33,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #panel header p { margin: 5px 0 0; font-size: 13px; color: var(--muted); line-height: 1.35; }
   #list { overflow-y: auto; padding: 6px 8px 10px; flex: 1; }
   #list h2 { font: 900 12px Archivo, sans-serif; letter-spacing: 1.5px; color: var(--red); margin: 10px 8px 2px; }
+  #list .note { font-size: 12px; color: var(--muted); margin: 0 8px 4px; line-height: 1.4; }
+  .place .walknote { font: 700 12px Archivo, sans-serif; color: var(--blue); margin-top: 3px; }
   .place { padding: 8px; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
   .place:hover, .place.hot { background: #fff8e6; border-color: var(--navy); }
   .place .thumb { display: block; width: 100%; height: 64px; object-fit: cover; border-radius: 6px; border: 2px solid var(--navy);
@@ -706,10 +44,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .place .row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
   .place .row b { font: 800 14px Archivo, sans-serif; }
   .place .blurb { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .chips button { font: 700 12px Archivo, sans-serif; border: 2px solid var(--navy); background: #fff; color: var(--navy);
-                  border-radius: 999px; padding: 2px 9px; cursor: pointer; }
-  .chips button:hover { background: var(--gold); }
   .soon { font: 900 10px Archivo, sans-serif; letter-spacing: 1px; background: var(--gold); color: var(--navy);
           border-radius: 4px; padding: 2px 5px; }
 
@@ -741,11 +75,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
          flex-wrap: wrap; z-index: 2; }
   #hud > * { background: var(--cream); border: 2px solid var(--navy); border-radius: 8px; padding: 7px 12px;
              box-shadow: 3px 3px 0 var(--navy); font: 700 14px Archivo, sans-serif; color: var(--navy); }
-  #hud select { font: inherit; color: inherit; }
-  #hud button { cursor: pointer; }
+  #hud button, #fallLabel { cursor: pointer; }
   #hud #back { background: var(--red); color: #fff; }
-  #hud #walkLink2 { color: inherit; font-weight: 700; padding: 8px 4px; }
-  #hud #walkLink { background: var(--gold); color: var(--navy); font-weight: 800; padding: 8px 12px; border-radius: 10px; text-decoration: none; }
   #minimap { position: absolute; left: 12px; bottom: 12px; width: 220px; height: 150px; border-radius: 10px; z-index: 2;
              border: 3px solid var(--navy); box-shadow: 3px 3px 0 var(--navy); background: var(--blue); }
   #minimap .pin, #minimap .pin .art { width: 34px; height: 34px; }
@@ -777,8 +108,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #map .pin .art { width: 36px; height: 36px; margin: 16px auto 0; }
     #map .pin .tag { display: none; }
     .area { font-size: 10px; letter-spacing: 1px; }
-    .leaflet-control-zoom { display: none; }  /* pinch to zoom */
   }
+  .compass { width: 72px; height: 72px; pointer-events: none; background: #1d3557; border: 2px solid #fbf1d9; border-radius: 50%; box-shadow: 2px 3px 0 #1d355755; }
+  .compass svg { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
@@ -789,8 +121,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <aside id="panel">
   <header>
     <h1>Snow <span>on campus</span></h1>
-    <p>Click a landmark on the map to step into its panorama, or jump straight to a scenario below.</p>
-    <p style="margin:6px 0 0"><a href="../index.html#demos" style="font-weight:700;color:inherit">&larr; Back to the project page</a></p>
+    <p>Click a landmark on the map, or a place below, to step into its panorama.</p>
   </header>
   <div id="list"></div>
 </aside>
@@ -803,13 +134,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div id="hud">
     <button id="back">&larr; Map</button>
     <span id="name"></span>
-    <select id="mode">
-      <optgroup label="Snow"><option value="shader">Shader snow</option><option value="sdxl">SDXL + ControlNet</option><option value="kontext">FLUX Kontext (tiled)</option><option value="kontext_full" selected>FLUX Kontext (one pass)</option></optgroup>
-      <optgroup label="Ruins (FLUX Kontext)"><option value="jungle">Rainforest ruins</option></optgroup>
-    </select>
-    <a id="walkLink" href="../demo/walk360/" style="display:none">Walk around in 360 &rarr;</a>
-    <a id="walkLink2" href="../demo/walk/" style="display:none">Walk up the steps</a>
     <label id="amountLabel">Amount <input id="amount" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <label id="fallLabel">Snowfall <input id="fall" type="checkbox" checked></label>
   </div>
   <div id="minimap"></div>
   <div id="credit"></div>
@@ -828,26 +154,23 @@ const LL = (lat, lng) => L.latLng(P(lat, lng));
 const POSTER = { south: 37.8610, north: 37.8820, west: -122.2760, east: -122.2420 };  // drawn area
 const onCampus = s => s.lat > CAMPUS.south && s.lat < CAMPUS.north && s.lng > CAMPUS.west && s.lng < CAMPUS.east;
 
-// major buildings drawn on the poster: [name, lat, lng, width m, depth m, rotation]
+// major buildings drawn on the poster (not the ones with a clickable pin): [name, lat, lng, width m, depth m, rotation]
 const BUILDINGS = [
-  ['DOE', 37.8722, -122.2594, 80, 50], ['MOFFITT', 37.8728, -122.2611, 42, 36], ['BANCROFT LIB', 37.8723, -122.2581, 26, 48],
+  ['MOFFITT', 37.8728, -122.2611, 42, 36],
   ['CALIFORNIA', 37.8718, -122.2606, 40, 20], ['WHEELER', 37.8712, -122.2593, 76, 28], ['SOUTH HALL', 37.8716, -122.2578, 32, 18],
   ['DWINELLE', 37.8704, -122.2612, 66, 40], ['SPROUL HALL', 37.8697, -122.2588, 56, 28], ['ZELLERBACH', 37.8690, -122.2610, 52, 30],
   ['HAAS PAV.', 37.8695, -122.2628, 50, 40], ['RSF', 37.8682, -122.2631, 64, 40], ['HEARST GYM', 37.8692, -122.2565, 52, 32],
   ['KROEBER', 37.8696, -122.2549, 36, 32], ['WURSTER', 37.8708, -122.2545, 40, 36], ['HAAS BIZ', 37.8719, -122.2534, 40, 34, 15],
   ['LAW', 37.8697, -122.2531, 36, 34], ['LECONTE', 37.8729, -122.2569, 40, 22], ['STANLEY', 37.8740, -122.2561, 36, 20, 10],
-  ['HEARST MINING', 37.8746, -122.2577, 58, 22], ['CORY', 37.8752, -122.2565, 34, 26], ['SODA', 37.8760, -122.2588, 36, 26],
-  ['ETCHEVERRY', 37.8761, -122.2600, 30, 30], ['EVANS', 37.8737, -122.2578, 28, 44], ['CHEMISTRY', 37.8730, -122.2553, 40, 26, 20],
-  ['VLSB', 37.8716, -122.2622, 80, 50], ['LI KA SHING', 37.8727, -122.2652, 44, 22], ['GATEWAY', 37.8744, -122.2640, 56, 32],
+  ['HEARST MINING', 37.8746, -122.2577, 58, 22], ['CORY', 37.8752, -122.2565, 34, 26],
+  ['ETCHEVERRY', 37.8761, -122.2600, 30, 30], ['SODA', 37.8760, -122.2588, 36, 26], ['CHEMISTRY', 37.8730, -122.2553, 40, 26, 20],
+  ['LI KA SHING', 37.8727, -122.2652, 44, 22],
   ['BARROWS', 37.8701, -122.2574, 46, 22], ['MULFORD', 37.8741, -122.2620, 40, 22], ['GIANNINI', 37.8738, -122.2628, 36, 20],
 ];
 
-const SCENARIOS = [  // quick-jump chips in the side panel; a chip only shows if that spot has the file
-  { label: 'Snow', modes: ['kontext_full', 'shader'] },
-  { label: 'Rainforest', modes: ['jungle'] },
-];
-const hasFile = url => fetch(url, { method: 'HEAD' }).then(r => r.ok, () => false);
-const shortName = s => s.short || s.title.split(/,| from /)[0];
+const RUN = ' 🏃';  // marks the walk-around (360 walk) spots
+const shortName = s => (s.short || s.title.split(/,| from /)[0]) + (s.walk ? RUN : '');
+const thumb = s => s.thumb || `panos/${s.name}.jpg`;
 
 // ---- landmark icons (64x64, flat poster style). Add one here and name it in places.json ----
 const S = 'stroke="#1d3557" stroke-width="2.2" stroke-linejoin="round"';
@@ -883,23 +206,6 @@ const ICONS = {
     <path d="M24 52v8h6v-8M37 52v8h6v-8" fill="#6aa84f" ${S}/><circle cx="44" cy="18" r="1.8" fill="#1d3557"/>
     <path d="M48 24l2 2 2-2" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M38 34l4 3" stroke="#1d3557" stroke-width="2"/>
     <rect x="4" y="59" width="56" height="4" rx="1" fill="#f6bf26" ${S}/>`,
-  glade: `<ellipse cx="32" cy="54" rx="29" ry="8" fill="#6aa84f" ${S}/><rect x="17" y="34" width="5" height="18" fill="#8a5a3c" ${S}/>
-    <circle cx="19.5" cy="26" r="13" fill="#3f8a3f" ${S}/><path d="M9 22q10-9 21 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="44" cy="44" r="8" fill="#fff" ${S}/><circle cx="44" cy="31" r="6" fill="#fff" ${S}/><path d="M40 25h8l-1-6h-6Z" fill="#1d3557"/>
-    <circle cx="42" cy="30" r="1" fill="#1d3557"/><circle cx="46" cy="30" r="1" fill="#1d3557"/><path d="M44 32l4 1-4 1Z" fill="#f08a24"/>`,
-  gym: `<rect x="6" y="22" width="52" height="34" fill="#fbf1d9" ${S}/><rect x="4" y="17" width="56" height="6" fill="#2c5aa0" ${S}/>
-    <rect x="17" y="37" width="30" height="4" fill="#1d3557"/><rect x="12" y="31" width="6" height="16" rx="1.5" fill="#d8432e" ${S}/>
-    <rect x="46" y="31" width="6" height="16" rx="1.5" fill="#d8432e" ${S}/><text x="32" y="30" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="8" fill="#1d3557">RSF</text>
-    <rect x="2" y="56" width="60" height="5" rx="1" fill="#f6bf26" ${S}/>`,
-  greek: `<path d="M3 46A29 24 0 0 1 61 46Z" fill="#fbf1d9" ${S}/><path d="M12 46A20 16 0 0 1 52 46M21 46A11 8 0 0 1 43 46" fill="none" stroke="#1d3557" stroke-width="1.8"/>
-    <rect x="14" y="46" width="36" height="12" fill="#fbf1d9" ${S}/><path d="M20 46v12M26 46v12M32 46v12M38 46v12M44 46v12" stroke="#1d3557" stroke-width="1.6"/>
-    <path d="M12 46h40" stroke="#d8432e" stroke-width="3"/><rect x="2" y="58" width="60" height="4" rx="1" fill="#f6bf26" ${S}/>`,
-  hall: `<path d="M8 24 14 14H50L56 24Z" fill="#d8432e" ${S}/><rect x="6" y="24" width="52" height="32" fill="#fbf1d9" ${S}/>
-    ${[0, 1].map(j => [0, 1, 2, 3, 4, 5].map(i => `<rect x="${10 + i * 8}" y="${29 + j * 11}" width="4" height="7" fill="#2c5aa0"/>`).join('')).join('')}
-    <rect x="28" y="47" width="8" height="9" fill="#1d3557"/><rect x="2" y="56" width="60" height="5" rx="1" fill="#f6bf26" ${S}/>`,
-  soda: `<rect x="10" y="14" width="44" height="43" fill="#6d9bd6" ${S}/><path d="M10 25h44M10 36h44M10 47h44M21 14v43M32 14v43M43 14v43" stroke="#fff" stroke-width="1.4"/>
-    <rect x="18" y="25" width="28" height="18" rx="3" fill="#1d3557" ${S}/><text x="32" y="38" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#f6bf26">&lt;/&gt;</text>
-    <rect x="4" y="57" width="56" height="5" rx="1" fill="#f6bf26" ${S}/>`,
   globe: `<circle cx="32" cy="27" r="21" fill="#cfe3f7" ${S}/><path d="M24 40V27l8-9 8 9v13Z" fill="#fbf1d9" ${S}/>
     <circle cx="20" cy="20" r="1.6" fill="#fff"/><circle cx="42" cy="16" r="1.6" fill="#fff"/><circle cx="45" cy="30" r="1.4" fill="#fff"/>
     <path d="M14 46h36l4 14H10Z" fill="#d8432e" ${S}/>`,
@@ -1031,7 +337,6 @@ function decorate(target) {
   addDeco(target, 'bear', 37.8676, -122.2492, 1);
   for (const [lat, lng] of [[37.8783, -122.2532], [37.8772, -122.2522], [37.8790, -122.2490], [37.8690, -122.2470],
                             [37.8652, -122.2512], [37.8650, -122.2475], [37.8722, -122.2462], [37.8760, -122.2460]]) addDeco(target, 'tree', lat, lng);
-  addDeco(target, 'compass', 37.8666, -122.2652, 0.9);
   addArea(target, 'DOWNTOWN', 37.8728, -122.2697);
   addArea(target, 'NORTHSIDE', 37.8774, -122.2622);
   addArea(target, 'SOUTHSIDE', 37.8657, -122.2565);
@@ -1052,9 +357,11 @@ function pinIcon(s, withTag = true) {
   });
 }
 
-const map = L.map('map', { crs: L.CRS.Simple, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, attributionControl: true });
-L.control.zoom({ position: 'bottomright' }).addTo(map);
-map.attributionControl.setPrefix('Illustrated campus map, not to scale');
+const map = L.map('map', { crs: L.CRS.Simple, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, attributionControl: false,
+                         scrollWheelZoom: false, touchZoom: false, doubleClickZoom: false, boxZoom: false });  // fixed zoom
+const compass = L.control({ position: 'bottomright' });  // fixed in the corner
+compass.onAdd = () => Object.assign(L.DomUtil.create('div', 'compass'), { innerHTML: DECO.compass[2] });
+compass.addTo(map);
 const posterBounds = addPoster(map);
 decorate(map);
 map.setMaxBounds(posterBounds);
@@ -1066,19 +373,20 @@ Promise.all([
   fetch('places.json').then(r => r.ok ? r.json() : [], () => []),
 ]).then(async ([scenes, places]) => {
   for (const s of scenes) spotsByName[s.name] = { ...s, placeholder: false };
-  for (const p of places) spotsByName[p.name] = spotsByName[p.name] ? { ...spotsByName[p.name], ...p } : { ...p, placeholder: true };
-  spots = Object.values(spotsByName).filter(onCampus).sort((a, b) => a.placeholder - b.placeholder);
+  for (const p of places) spotsByName[p.name] = spotsByName[p.name] ? { ...spotsByName[p.name], ...p } : { ...p, placeholder: !p.walk };
+  const rank = s => s.walk ? 0 : s.placeholder ? 2 : 1;  // walks, then panoramas, then coming soon
+  spots = Object.values(spotsByName).filter(onCampus).sort((a, b) => rank(a) - rank(b));
   for (const s of spots) {
-    pins[s.name] = L.marker(LL(s.lat, s.lng), { icon: pinIcon(s), title: s.title, riseOnHover: true }).addTo(map)
+    pins[s.name] = L.marker(LL(s.lat, s.lng), { icon: pinIcon(s), title: s.title, riseOnHover: true, zIndexOffset: s.walk ? 1000 : 0 }).addTo(map)
       .on('click', () => go(s.name));
     if (!s.placeholder)
-      pins[s.name].bindTooltip(`<b>${s.title}</b><img src="panos/${s.name}.jpg" alt="">`, { direction: 'top', offset: [0, -48], className: 'preview' });
+      pins[s.name].bindTooltip(`<b>${s.title}${s.walk ? RUN : ''}</b><img src="${thumb(s)}" alt="">`, { direction: 'top', offset: [0, -48], className: 'preview' });
   }
   fitMap();
   addEventListener('resize', fitMap);
   map.on('zoomend', placeLabels);
   placeLabels();
-  await buildList();
+  buildList();
   route();
 });
 
@@ -1111,35 +419,25 @@ function placeLabels() {
   }
 }
 
-async function buildList() {
+function buildList() {
   const list = document.getElementById('list');
   let section = null;
   for (const s of spots) {
-    const heading = s.placeholder ? 'COMING SOON' : 'PANORAMAS';
-    if (heading !== section) { section = heading; list.insertAdjacentHTML('beforeend', `<h2>${heading}</h2>`); }
+    const heading = s.walk ? 'WALK AROUND' + RUN : s.placeholder ? 'COMING SOON' : 'PANORAMAS';
+    if (heading !== section) {
+      section = heading; list.insertAdjacentHTML('beforeend', `<h2>${heading}</h2>`);
+      if (s.walk) list.insertAdjacentHTML('beforeend', '<p class="note">Move around in the simulation, step around in the snow!</p>');
+    }
     const el = document.createElement('div');
     el.className = 'place';
-    el.innerHTML = (s.placeholder ? `<div class="thumb art">${icon(s.icon)}</div>` : `<img class="thumb" src="panos/${s.name}.jpg" alt="" loading="lazy">`) +
-      `<div class="row"><b>${s.title}</b>${s.placeholder ? '<span class="soon">SOON</span>' : ''}</div>
-      ${s.blurb ? `<div class="blurb">${s.blurb}</div>` : ''}<div class="chips"></div>`;
+    el.innerHTML = (s.placeholder ? `<div class="thumb art">${icon(s.icon)}</div>` : `<img class="thumb" src="${thumb(s)}" alt="" loading="lazy">`) +
+      `<div class="row"><b>${s.title}${s.walk ? RUN : ''}</b>${s.placeholder ? '<span class="soon">SOON</span>' : ''}</div>
+      ${s.blurb ? `<div class="blurb">${s.blurb}</div>` : ''}${s.walk ? '<div class="walknote">Walk-around simulation (W A S D)</div>' : ''}`;
     el.onclick = () => go(s.name);
     const hot = on => () => { el.classList.toggle('hot', on); pins[s.name].getElement()?.classList.toggle('hot', on); };
     el.onmouseenter = hot(true); el.onmouseleave = hot(false);
     pins[s.name].on('mouseover', hot(true)).on('mouseout', hot(false));
     list.appendChild(el);
-    if (s.placeholder) continue;
-    // chips: first mode in each scenario that exists for this spot ('shader' needs no file)
-    const chips = el.querySelector('.chips');
-    for (const sc of SCENARIOS) {
-      for (const m of sc.modes) {
-        if (m !== 'shader' && !(await hasFile(`panos/${s.name}_${m}.jpg`))) continue;
-        const b = document.createElement('button');
-        b.textContent = sc.label;
-        b.onclick = e => { e.stopPropagation(); go(s.name, m); };
-        chips.appendChild(b);
-        break;
-      }
-    }
   }
 }
 
@@ -1154,17 +452,17 @@ async function buildList() {
   draw(); addEventListener('resize', draw);
 })();
 
-// ---------- routing: #doe or #doe/jungle opens a scene, so links and the browser back button work ----------
-function go(name, mode) {
-  const hash = '#' + (mode ? `${name}/${mode}` : name);
-  if (location.hash === hash) route(); else location.hash = hash;
+// ---------- routing: #doe opens a scene, so links and the browser back button work ----------
+function go(name) {
+  if (spotsByName[name]?.walk) return location.assign(spotsByName[name].walk);  // walk spots open the 360 walk page
+  if (location.hash === '#' + name) route(); else location.hash = '#' + name;
 }
 function route() {
-  const [name, mode] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const name = decodeURIComponent(location.hash.slice(1)).split('/')[0];
   const s = spotsByName[name];
   if (!s) return closeViewer();
-  if (mode && [...modeInput.options].some(o => o.value === mode)) modeInput.value = mode;
-  if (currentName === name && viewer.style.display === 'block') { if (!s.placeholder) setMode(); } else openSpot(s);
+  if (s.walk) return location.replace(s.walk);  // old links like #doe
+  if (currentName !== name || viewer.style.display !== 'block') openSpot(s);
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (e.key === 'Escape' && viewer.style.display === 'block') toMap(); });
@@ -1180,7 +478,7 @@ const placeholderEl = document.getElementById('placeholder');
 function showPlaceholder(s) {
   placeholderEl.style.display = s ? 'flex' : 'none';
   canvas.style.display = s ? 'none' : 'block';
-  for (const id of ['mode', 'amountLabel', 'credit']) document.getElementById(id).style.display = s ? 'none' : '';
+  for (const id of ['amountLabel', 'fallLabel', 'credit']) document.getElementById(id).style.display = s ? 'none' : '';
   document.getElementById('mapsnow').style.zIndex = s ? 1001 : '';
   if (s) {
     placeholderEl.querySelector('.art').innerHTML = icon(s.icon);
@@ -1201,7 +499,7 @@ function updateMinimap(s) {
     for (const t of spots)
       miniPins[t.name] = L.marker(LL(t.lat, t.lng), { icon: pinIcon(t, false), title: t.title }).addTo(mini)
         .bindTooltip(t.title, { direction: 'top', offset: [0, -34] })
-        .on('click', () => go(t.name, t.placeholder ? undefined : modeInput.value));
+        .on('click', () => go(t.name));
   }
   mini.invalidateSize();
   mini.setView(LL(s.lat, s.lng), -1.5);
@@ -1239,18 +537,12 @@ in vec2 pos; void main() { gl_Position = vec4(pos, 0., 1.); }`;
 
 const frag = `#version 300 es
 precision highp float;
-uniform sampler2D pano, snowTex, diffused;
+uniform sampler2D pano, diffused;
 uniform vec2 res, size;
-uniform float yaw, pitch, fov, f, horizon, time, amount, key, baked;
-uniform vec3 fx, fxColor;  // particles: fall speed, stretch, density; their colour
+uniform float yaw, pitch, fov, f, horizon, time, amount, key, fall;  // fall: snowfall on/off
 out vec4 color;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p) {
-  vec2 i = floor(p), u = fract(p); u = u * u * (3. - 2. * u);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-float fbm(vec2 p) { return .5 * noise(p) + .25 * noise(p * 2.1) + .125 * noise(p * 4.3) + .125 * noise(p * 8.7); }
 
 void main() {
   // camera ray (y points down, like image rows)
@@ -1264,44 +556,27 @@ void main() {
   vec2 uv = vec2(.5 + theta * f / size.x, (horizon + h * f) / size.y);
   vec3 fogColor = vec3(.82, .85, .9) * key;
   bool inside = all(greaterThanEqual(uv, vec2(0))) && all(lessThanEqual(uv, vec2(1)));
-  vec3 col = inside ? texture(pano, uv).rgb : fogColor, orig = col;
-  vec2 snow = inside ? texture(snowTex, uv).rg : vec2(0, 1);
+  // crossfade from the photo to the AI-edited (snowy) panorama, plus a little haze toward the horizon
+  vec3 col = inside ? mix(texture(pano, uv).rgb, texture(diffused, uv).rgb, amount) : fogColor;
+  col = mix(col, fogColor, amount * .2 * exp(-abs(h) * 5.));
 
-  float lum = dot(col, vec3(.299, .587, .114));
-  // winter grade: desaturate, cool, flatten contrast like an overcast day
-  vec3 grade = mix(vec3(lum), col, 1. - .55 * amount * key) * mix(vec3(1), vec3(.88, .94, 1.06), amount);
-  grade = mix(grade, vec3(.55, .6, .67) * key, .18 * amount);
-  // accumulated snow, broken up with noise so it looks patchy
-  float n = fbm(uv * size / 25.);
-  float cover = smoothstep(.3, .7, snow.r * (.6 + .8 * n)) * smoothstep(0., .6, amount);
-  vec3 snowCol = vec3(.93, .95, 1.) * mix(.8 + .25 * lum, .35 + 1.2 * lum, 1. - key);
-  col = mix(grade, snowCol, cover);
-  // overcast sky + haze toward the horizon
-  col = mix(col, fogColor * (.9 + .2 * lum), snow.g * mix(.4, .8, key) * amount);
-  col = mix(col, fogColor, amount * .5 * exp(-abs(h) * 5.));
-  // diffusion mode: crossfade to the AI-edited panorama instead of the hand-made effect
-  if (baked > .5) col = mix(inside ? mix(orig, texture(diffused, uv).rgb, amount) : fogColor, fogColor,
-                            amount * .2 * exp(-abs(h) * 5.));
-  // rainforest: no snow haze
-  if (baked > 1.5) col = inside ? mix(orig, texture(diffused, uv).rgb, amount) : vec3(0);
-
-  // falling snow / rain: layers of hashed particles anchored to view direction (they stay put while you pan)
+  // falling snow: layers of hashed particles anchored to view direction (they stay put while you pan)
   float flakes = 0.;
   vec2 a = vec2(theta, atan(h));
   for (int i = 0; i < 7; i++) {
     float depth = 1. + float(i) * .7, scale = 14. * depth;
     vec2 q = a * scale;
-    q.y -= time * fx.x / sqrt(depth);
-    q.x += (time * .3 + sin(time * .7 + q.y * .3 + float(i)) * .4) / fx.y;
+    q.y -= time * 2.2 / sqrt(depth);
+    q.x += (time * .3 + sin(time * .7 + q.y * .3 + float(i)) * .4);
     vec2 cell = floor(q), fr = fract(q);
     float r1 = hash(cell + float(i) * 17.), r2 = hash(cell + 3.1 + float(i));
     vec2 c = .2 + .6 * vec2(r1, r2) + vec2(.12 * sin(time * 1.5 + r1 * 6.3), 0);
     float rad = (.05 + .07 * r2) * (1.2 - .1 * float(i));
     float blur = i < 2 ? .9 : .4;
-    float dens = step(1. - amount * fx.z * (.55 + .05 * float(i)), r2);
-    flakes += dens * smoothstep(rad, rad * (1. - blur), length((fr - c) * vec2(fx.y, 1. / fx.y))) * (1. - .08 * float(i));
+    float dens = step(1. - amount * (.55 + .05 * float(i)), r2);
+    flakes += dens * smoothstep(rad, rad * (1. - blur), length(fr - c)) * (1. - .08 * float(i));
   }
-  col = mix(col, fxColor, clamp(flakes, 0., 1.) * .9);
+  col = mix(col, vec3(1), clamp(flakes, 0., 1.) * .9 * fall);
   color = vec4(col, 1);
 }`;
 
@@ -1337,14 +612,11 @@ function loadTexture(unit, url) {
   });
 }
 
-// particles: [fall speed, stretch, density, r, g, b]
-const FX = {
-  snow: [2.2, 1, 1, 1, 1, 1],
-  jungle: [9, 3, 0.7, 0.75, 0.8, 0.85],  // rain
-};
-
 const view = { yaw: 0, pitch: 0, fov: 1.1, amount: 0, target: 1, spot: null, start: 0 };
-const amountInput = document.getElementById('amount'), modeInput = document.getElementById('mode');
+const amountInput = document.getElementById('amount'), fallInput = document.getElementById('fall');
+// the AI render we picked for each scene: kontext = tiled, kontext_full = one pass (the default)
+const AI = { campanile: 'kontext', doe: 'kontext', evans: 'kontext', vlsb: 'kontext', stadium: 'kontext', sather: 'kontext_full', mlk: 'kontext_full' };
+const aiFile = name => `panos/${name}_${AI[name] || 'kontext_full'}.jpg`;
 
 let currentName = null, openToken = 0;
 async function openSpot(s) {
@@ -1354,21 +626,15 @@ async function openSpot(s) {
   viewer.style.display = 'block';
   updateMinimap(s);
   document.getElementById('name').textContent = s.title;
-  for (const id of ['walkLink', 'walkLink2']) document.getElementById(id).style.display = s.name === 'doe' ? '' : 'none';
   showPlaceholder(s.placeholder ? s : null);
   if (s.placeholder) return;
   document.getElementById('name').textContent = s.title;
   document.getElementById('credit').innerHTML =
     s.credit.url ? `Source panorama: <a href="${s.credit.url}" target="_blank">${s.credit.author}</a>, ${s.credit.license} &middot; re-stitched from simulated shots`
                  : 'Photos by our team &middot; stitched with our pipeline';
-  const [, snowOk] = await Promise.all([loadTexture(0, `panos/${s.name}.jpg`), loadTexture(1, `panos/${s.name}_snow.png`)]);
-  modeInput.options[0].disabled = !snowOk;  // no snow mask for this spot: shader snow unavailable
-  // which diffusion results exist for this spot
-  for (const o of [...modeInput.options].slice(1)) o.disabled = !(await fetch(`panos/${s.name}_${o.value}.jpg`, { method: 'HEAD' })).ok;
-  if (modeInput.selectedOptions[0].disabled) { const ok = [...modeInput.options].find(o => !o.disabled); if (ok) modeInput.value = ok.value; }
-  await setMode();
+  await Promise.all([loadTexture(0, `panos/${s.name}.jpg`), loadTexture(1, aiFile(s.name))]);
   if (token !== openToken) return;  // another spot was opened while this one was loading
-  gl.uniform1i(U('pano'), 0); gl.uniform1i(U('snowTex'), 1); gl.uniform1i(U('diffused'), 2);
+  gl.uniform1i(U('pano'), 0); gl.uniform1i(U('diffused'), 1);
   Object.assign(view, { yaw: 0, pitch: 0, fov: 1.1, amount: 0, target: +amountInput.value, spot: s, start: performance.now() });
   requestAnimationFrame(draw);
 }
@@ -1398,9 +664,7 @@ function draw(now) {
   gl.uniform1f(U('yaw'), view.yaw); gl.uniform1f(U('pitch'), view.pitch); gl.uniform1f(U('fov'), view.fov);
   gl.uniform1f(U('f'), s.f); gl.uniform1f(U('key'), s.key); gl.uniform1f(U('horizon'), s.horizon);
   gl.uniform1f(U('time'), (now - view.start) / 1000); gl.uniform1f(U('amount'), view.amount);
-  const mode = modeInput.value, fx = FX[mode] || FX.snow;
-  gl.uniform1f(U('baked'), mode === 'shader' ? 0 : FX[mode] ? 2 : 1);
-  gl.uniform3f(U('fx'), fx[0], fx[1], fx[2]); gl.uniform3f(U('fxColor'), fx[3], fx[4], fx[5]);
+  gl.uniform1f(U('fall'), fallInput.checked ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   requestAnimationFrame(draw);
 }
@@ -1415,18 +679,9 @@ canvas.addEventListener('pointermove', e => {
   drag = [e.clientX, e.clientY];
 });
 canvas.addEventListener('wheel', e => { e.preventDefault(); view.fov *= Math.exp(e.deltaY * 0.001); }, { passive: false });
-async function setMode() {
-  if (modeInput.value !== 'shader') await loadTexture(2, `panos/${currentName}_${modeInput.value}.jpg`);
-}
-modeInput.addEventListener('change', () => {
-  history.replaceState(null, '', `#${currentName}/${modeInput.value}`);
-  setMode();
-});
 amountInput.addEventListener('input', () => view.target = +amountInput.value);
 document.getElementById('back').onclick = toMap;
 startSnow();
 </script>
 </body>
 </html>
-
-</body></html>

@@ -7,7 +7,9 @@
  {
   "name": "doe",
   "short": "Doe Library",
-  "icon": "library"
+  "icon": "library",
+  "walk": "walk360/index.html",
+  "thumb": "walk360/doe360_thumb.jpg"
  },
  {
   "name": "evans",
@@ -37,7 +39,9 @@
   "lat": 37.8744,
   "lng": -122.264,
   "icon": "gateway",
-  "blurb": "The new home of Computing, Data Science, and Society on Hearst Ave."
+  "blurb": "The new home of Computing, Data Science, and Society on Hearst Ave.",
+  "walk": "walk360/index.html?s=gateway",
+  "thumb": "walk360/gateway360_thumb.jpg"
  },
  {
   "name": "vlsb",
@@ -55,46 +59,5 @@
   "lng": -122.2506,
   "icon": "stadium",
   "blurb": "Cal football, tucked into the hills on the Hayward Fault."
- },
- {
-  "name": "glade",
-  "title": "Memorial Glade",
-  "lat": 37.8735,
-  "lng": -122.2607,
-  "icon": "glade",
-  "blurb": "The big lawn in front of Doe, perfect for a snowman."
- },
- {
-  "name": "rsf",
-  "title": "Recreational Sports Facility",
-  "short": "RSF",
-  "lat": 37.8684,
-  "lng": -122.263,
-  "icon": "gym",
-  "blurb": "Cal's main gym on Bancroft Way."
- },
- {
-  "name": "greek",
-  "title": "Greek Theatre",
-  "lat": 37.8738,
-  "lng": -122.2543,
-  "icon": "greek",
-  "blurb": "The 1903 open-air amphitheater in the eucalyptus."
- },
- {
-  "name": "wheeler",
-  "title": "Wheeler Hall",
-  "lat": 37.8712,
-  "lng": -122.2593,
-  "icon": "hall",
-  "blurb": "Beaux-Arts lecture hall facing the Campanile Way."
- },
- {
-  "name": "soda",
-  "title": "Soda Hall",
-  "lat": 37.87565,
-  "lng": -122.25877,
-  "icon": "soda",
-  "blurb": "Home of EECS, just across Hearst Ave."
  }
 ]

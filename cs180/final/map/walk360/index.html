@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>360 Walk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap">
+<style>
+  /* same travel-poster theme as the map (web/index.html) */
+  :root { --navy: #1d3557; --blue: #2c5aa0; --red: #d8432e; --gold: #f6bf26; --cream: #fbf1d9; --muted: #5d6b80; }
+  html, body { margin: 0; height: 100%; background: var(--blue); overflow: hidden; font: 14px/1.4 Archivo, system-ui, sans-serif; color: var(--navy); }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+  canvas.drag { cursor: grabbing; }
+  .pill { background: var(--cream); border: 2px solid var(--navy); border-radius: 8px; padding: 7px 12px;
+          box-shadow: 3px 3px 0 var(--navy); font: 700 14px Archivo, sans-serif; color: var(--navy); }
+  #hud { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #hud button { cursor: pointer; }
+  #hud button.on { background: var(--gold); }
+  #back { background: var(--red); color: #fff; text-decoration: none; }
+  #hint { position: fixed; left: 12px; bottom: 12px; font-weight: 500; transition: opacity 1s; }
+  #pad { position: fixed; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; }
+  #pad button { height: 46px; padding: 0; font-size: 18px; cursor: pointer; }
+  #compass { position: fixed; right: 12px; top: 12px; letter-spacing: .05em; }
+  #load { position: fixed; inset: 0; display: grid; place-items: center; background: var(--blue); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <a id="back" class="pill" href="../index.html">&larr; Map</a>
+  <span id="title" class="pill"></span>
+  <button id="bSnow" class="pill on">Snow</button><button id="bReal" class="pill">Real</button>
+  <button id="bFall" class="pill on">Snow Effect</button><button id="bReset" class="pill">Reset</button>
+</div>
+<div id="compass" class="pill">N</div>
+<div id="hint" class="pill"><b>Drag</b> to look around &middot; <b>W A S D</b> / arrows to walk &middot; scroll to zoom</div>
+<div id="pad">
+  <span></span><button class="pill" data-k="w">&#9650;</button><span></span>
+  <button class="pill" data-k="a">&#9664;</button><button class="pill" data-k="s">&#9660;</button><button class="pill" data-k="d">&#9654;</button>
+</div>
+<div id="load"><span class="pill">Loading the 360&hellip;</span></div>
+<script>
+'use strict';
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl2', { antialias: true });
+if (!gl) document.querySelector('#load .pill').textContent = 'This needs WebGL2.';
+
+const LOG_LO = -0.6931471805599453, LOG_HI = 6.802394763324311;   // depth PNG encodes log(metres)
+const MESH_W = 1024, MESH_H = 512, MAX_R = 1.5;                     // walkable radius (m)
+
+// one viewer, several scenes: walk360/?s=gateway (Doe is the default). north = compass heading at yaw 0, null hides it;
+// arc = the filmed range of headings in degrees, if the video did not go all the way round (turning stops at its edges)
+const SCENES = {
+  doe: { file: 'doe360', north: 0, title: 'Doe Library' },
+  gateway: { file: 'gateway360', north: null, arc: [-80, 62], title: 'Gateway' },
+};
+const SC = SCENES[new URLSearchParams(location.search).get('s')] || SCENES.doe;
+document.title = SC.title + ' walk';
+document.getElementById('title').textContent = SC.title + ' 🏃';
+
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+function prog(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p); return p; }
+
+// ---------- scene mesh: every pixel of the 360 pushed out to its depth ----------
+const meshP = prog(`#version 300 es
+in vec3 pos; in vec2 uv; uniform mat4 mvp; out vec2 vUv; out float vDist;
+void main(){ vUv = uv; vDist = length(pos); gl_Position = mvp * vec4(pos, 1.); }`,
+`#version 300 es
+precision highp float; in vec2 vUv; in float vDist; uniform sampler2D tex; uniform float snowy; out vec4 o;
+void main(){ vec3 c = texture(tex, vUv).rgb;
+  c = mix(c, vec3(.86,.87,.9), snowy * clamp((vDist - 60.) / 400., 0., .35));
+  o = vec4(c, 1.); }`);
+
+// falling snow: points in a box around the viewer
+const flakeP = prog(`#version 300 es
+in vec3 seed; uniform mat4 vp; uniform vec3 eye; uniform float t, h; out float a;
+void main(){
+  vec3 box = vec3(36., 18., 36.);
+  vec3 p = seed * box;
+  p.y = mod(p.y - t * (0.7 + 0.6 * fract(seed.x * 91.)), box.y) - 4.;
+  p.x += sin(t * .6 + seed.z * 40.) * .6 + t * .25;
+  p.z += cos(t * .5 + seed.x * 30.) * .4;
+  p.xz = eye.xz + mod(p.xz - eye.xz + box.xz * .5, box.xz) - box.xz * .5;
+  vec4 c = vp * vec4(p, 1.);
+  gl_Position = c; float d = max(c.w, .3);
+  gl_PointSize = clamp(h * .045 / d, 1., 22.); a = clamp(1.6 - d / 14., .15, 1.);
+}`,
+`#version 300 es
+precision mediump float; in float a; out vec4 o;
+void main(){ vec2 q = gl_PointCoord * 2. - 1.; float r = dot(q, q); if (r > 1.) discard;
+  o = vec4(1., 1., 1., a * (1. - r) * .9); }`);
+
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+function texFrom(img) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+  return t; }
+
+function buildMesh(depthImg, maxRatio, useEdges) {
+  const W = depthImg.width, H = depthImg.height, cnv = document.createElement('canvas');
+  cnv.width = W; cnv.height = H; const cx = cnv.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(depthImg, 0, 0); const px = cx.getImageData(0, 0, W, H).data;
+  const depthAt = (x, y) => { x = Math.min(W - 1, Math.max(0, Math.round(x))); y = Math.min(H - 1, Math.max(0, Math.round(y)));
+    const i = (y * W + x) * 4; return Math.exp(LOG_LO + (px[i] * 256 + px[i + 1]) / 65535 * (LOG_HI - LOG_LO)); };
+  const NW = MESH_W + 1, NH = MESH_H + 1;
+  const pos = new Float32Array(NW * NH * 3), uv = new Float32Array(NW * NH * 2), dep = new Float32Array(NW * NH), edge = new Uint8Array(NW * NH);
+  const edgeAt = (x, y) => { x = Math.min(W - 1, Math.max(0, Math.round(x))); y = Math.min(H - 1, Math.max(0, Math.round(y))); return px[(y * W + x) * 4 + 2] > 127; };
+  for (let j = 0; j < NH; j++) for (let i = 0; i < NW; i++) {
+    const u = i / MESH_W, v = j / MESH_H, phi = (u - .5) * 2 * Math.PI, lat = (.5 - v) * Math.PI;
+    let d = depthAt(u * W - .5, v * H - .5);
+    const k = j * NW + i; dep[k] = d; edge[k] = useEdges && edgeAt(u * W - .5, v * H - .5);
+    pos[k * 3] = Math.cos(lat) * Math.sin(phi) * d; pos[k * 3 + 1] = Math.sin(lat) * d; pos[k * 3 + 2] = -Math.cos(lat) * Math.cos(phi) * d;
+    uv[k * 2] = u; uv[k * 2 + 1] = v;
+  }
+  const idx = [];
+  for (let j = 0; j < MESH_H; j++) for (let i = 0; i < MESH_W; i++) {
+    const a = j * NW + i, b = a + 1, c = a + NW, d = c + 1;
+    for (const [p, q, r] of [[a, c, b], [b, c, d]]) {
+      const lo = Math.min(dep[p], dep[q], dep[r]), hi = Math.max(dep[p], dep[q], dep[r]);
+      const torn = useEdges ? (edge[p] || edge[q] || edge[r]) && hi / lo > 1.03 : hi / lo > maxRatio;
+      if (!torn || lo > 120) idx.push(p, q, r);   // leave tears at depth edges open
+    }
+  }
+  return { pos, uv, idx: new Uint32Array(idx) };
+}
+
+function makeVao(p, attrs, idx) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  for (const [name, data, n] of attrs) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const l = gl.getAttribLocation(p, name);
+    gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); }
+  if (idx) { const b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); }
+  gl.bindVertexArray(null); return vao;
+}
+
+// background sphere (fills any tear with the far scene, so there is never a black hole)
+function sphere(r) { const NW = 129, NH = 65, pos = new Float32Array(NW * NH * 3), uv = new Float32Array(NW * NH * 2), idx = [];
+  for (let j = 0; j < NH; j++) for (let i = 0; i < NW; i++) { const u = i / 128, v = j / 64, phi = (u - .5) * 2 * Math.PI, lat = (.5 - v) * Math.PI, k = j * NW + i;
+    pos.set([Math.cos(lat) * Math.sin(phi) * r, Math.sin(lat) * r, -Math.cos(lat) * Math.cos(phi) * r], k * 3); uv.set([u, v], k * 2); }
+  for (let j = 0; j < 64; j++) for (let i = 0; i < 128; i++) { const a = j * NW + i; idx.push(a, a + NW, a + 1, a + 1, a + NW, a + NW + 1); }
+  return { pos, uv, idx: new Uint32Array(idx) }; }
+
+// ---------- matrices ----------
+function persp(fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2); return [t / asp,0,0,0, 0,t,0,0, 0,0,(f + n) / (n - f),-1, 0,0,2 * f * n / (n - f),0]; }
+function mul(a, b) { const o = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; }
+function view(yaw, pitch, e) { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const f = [sy * cp, sp, -cy * cp], r = [cy, 0, sy], u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return [r[0],u[0],-f[0],0, r[1],u[1],-f[1],0, r[2],u[2],-f[2],0, -d(r,e),-d(u,e),d(f,e),1]; }
+
+// ---------- state & input ----------
+const st = { yaw: 0, pitch: 0.06, fov: 75 * Math.PI / 180, eye: [0, 0, 0], snow: true, fall: true, keys: {} };
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => { if (!drag) return; const k = st.fov / cv.clientHeight;
+  st.yaw = drag.yaw - (e.clientX - drag.x) * k; st.pitch = Math.max(-1.4, Math.min(1.4, drag.pitch + (e.clientY - drag.y) * k)); });
+const end = () => { drag = null; cv.classList.remove('drag'); };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+cv.addEventListener('wheel', e => { e.preventDefault(); st.fov = Math.max(.5, Math.min(1.9, st.fov * Math.exp(e.deltaY * .001))); }, { passive: false });
+const keymap = { w: 'w', arrowup: 'w', s: 's', arrowdown: 's', a: 'a', arrowleft: 'a', d: 'd', arrowright: 'd' };
+addEventListener('keydown', e => { const k = keymap[e.key.toLowerCase()]; if (k) { st.keys[k] = 1; e.preventDefault(); } });
+addEventListener('keyup', e => { const k = keymap[e.key.toLowerCase()]; if (k) st.keys[k] = 0; });
+for (const b of document.querySelectorAll('#pad button')) {
+  b.addEventListener('pointerdown', () => st.keys[b.dataset.k] = 1);
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => st.keys[b.dataset.k] = 0);
+}
+const bSnow = document.getElementById('bSnow'), bReal = document.getElementById('bReal'), bFall = document.getElementById('bFall');
+bSnow.onclick = () => { st.snow = true; bSnow.classList.add('on'); bReal.classList.remove('on'); };
+bReal.onclick = () => { st.snow = false; bReal.classList.add('on'); bSnow.classList.remove('on'); };
+bFall.onclick = () => { st.fall = !st.fall; bFall.classList.toggle('on', st.fall); };
+document.getElementById('bReset').onclick = () => { st.eye = [0, 0, 0]; st.yaw = 0; st.pitch = .06; st.fov = 75 * Math.PI / 180; };
+
+const compass = document.getElementById('compass');
+// Doe faces roughly south across the Glade, so straight ahead at the start is north
+const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+// ---------- go ----------
+(async () => {
+  const [snowImg, realImg, depthImg, snowBg, realBg, depthBg] = await Promise.all(['_snow.jpg', '_photo.jpg', '_depth.png', '_snow_bg.jpg', '_photo_bg.jpg', '_depth_bg.png'].map(f => loadImg(SC.file + f)));
+  if (SC.north === null) compass.style.display = 'none';
+  const texSnow = texFrom(snowImg), texReal = texFrom(realImg), texSnowBg = texFrom(snowBg), texRealBg = texFrom(realBg);
+  const m = buildMesh(depthImg, 1e9, false), mb = buildMesh(depthBg, 2.5, false), bg = sphere(800);
+  const vaoMesh = makeVao(meshP, [['pos', m.pos, 3], ['uv', m.uv, 2]], m.idx);
+  const vaoBack = makeVao(meshP, [['pos', mb.pos, 3], ['uv', mb.uv, 2]], mb.idx);
+  const vaoBg = makeVao(meshP, [['pos', bg.pos, 3], ['uv', bg.uv, 2]], bg.idx);
+  const N = 7000, seeds = new Float32Array(N * 3); for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random() - (i % 3 === 1 ? 0 : .5);
+  const vaoFlake = makeVao(flakeP, [['seed', seeds, 3]]);
+  document.getElementById('load').remove();
+  setTimeout(() => document.getElementById('hint').style.opacity = 0, 9000);
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dpr = Math.min(devicePixelRatio, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    // walking (metres per second), kept inside the area the video actually covered
+    const sp = 1.4 * dt, fx = Math.sin(st.yaw), fz = -Math.cos(st.yaw);
+    const mv = (st.keys.w || 0) - (st.keys.s || 0), sd = (st.keys.d || 0) - (st.keys.a || 0);
+    st.eye[0] += (fx * mv + Math.cos(st.yaw) * sd) * sp; st.eye[2] += (fz * mv + Math.sin(st.yaw) * sd) * sp;
+    const r = Math.hypot(st.eye[0], st.eye[2]); if (r > MAX_R) { st.eye[0] *= MAX_R / r; st.eye[2] *= MAX_R / r; }
+    if (SC.arc) { const half = Math.atan(Math.tan(st.fov / 2) * w / h), lo = SC.arc[0] * Math.PI / 180 + half, hi = SC.arc[1] * Math.PI / 180 - half;
+      st.yaw = lo < hi ? Math.min(hi, Math.max(lo, st.yaw)) : (lo + hi) / 2; }
+    st.eye[1] = Math.sin(now / 1000 * 7) * 0.012 * (mv || sd ? 1 : 0);
+    const P = persp(st.fov, w / h, .1, 2000), V = view(st.yaw, st.pitch, st.eye), VP = mul(P, V);
+    gl.viewport(0, 0, w, h); gl.clearColor(.85, .86, .88, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.disable(gl.CULL_FACE);
+    gl.useProgram(meshP); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, st.snow ? texSnow : texReal);
+    gl.uniform1i(gl.getUniformLocation(meshP, 'tex'), 0); gl.uniform1f(gl.getUniformLocation(meshP, 'snowy'), st.snow ? 1 : 0);
+    // background follows the eye (infinitely far), mesh stays in the world
+    const Vbg = view(st.yaw, st.pitch, [0, 0, 0]);
+    gl.uniformMatrix4fv(gl.getUniformLocation(meshP, 'mvp'), false, mul(P, Vbg));
+    gl.depthMask(false); gl.bindVertexArray(vaoBg); gl.drawElements(gl.TRIANGLES, bg.idx.length, gl.UNSIGNED_INT, 0); gl.depthMask(true);
+    gl.uniformMatrix4fv(gl.getUniformLocation(meshP, 'mvp'), false, VP);
+    // back layer: the far side of every depth edge, inpainted, so a tear shows what is behind it
+    gl.bindTexture(gl.TEXTURE_2D, st.snow ? texSnowBg : texRealBg);
+    gl.bindVertexArray(vaoBack); gl.drawElements(gl.TRIANGLES, mb.idx.length, gl.UNSIGNED_INT, 0);
+    gl.bindTexture(gl.TEXTURE_2D, st.snow ? texSnow : texReal);
+    gl.bindVertexArray(vaoMesh); gl.drawElements(gl.TRIANGLES, m.idx.length, gl.UNSIGNED_INT, 0);
+    if (st.snow && st.fall) {
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.useProgram(flakeP); gl.uniformMatrix4fv(gl.getUniformLocation(flakeP, 'vp'), false, VP);
+      gl.uniform3fv(gl.getUniformLocation(flakeP, 'eye'), st.eye); gl.uniform1f(gl.getUniformLocation(flakeP, 't'), now / 1000);
+      gl.uniform1f(gl.getUniformLocation(flakeP, 'h'), h);
+      gl.bindVertexArray(vaoFlake); gl.drawArrays(gl.POINTS, 0, N); gl.depthMask(true);
+    }
+    const deg = ((st.yaw * 180 / Math.PI + (SC.north || 0)) % 360 + 360) % 360;
+    compass.textContent = DIRS[Math.round(deg / 45) % 8] + ' · ' + Math.round(deg) + '°';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})().catch(e => { document.querySelector('#load .pill').textContent = 'Could not load: ' + e; });
+</script>
+</body>
+</html>
