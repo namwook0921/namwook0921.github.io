@@ -54,7 +54,6 @@
   <div class="keys"><kbd id="kW">W</kbd><kbd id="kS">S</kbd><span style="font-size:13px;color:var(--muted);align-self:center">walk</span>
     <kbd id="kA">A</kbd><kbd id="kD">D</kbd><span style="font-size:13px;color:var(--muted);align-self:center">step aside</span>
     <kbd id="kQ">Q</kbd><kbd id="kE">E</kbd><span style="font-size:13px;color:var(--muted);align-self:center">turn, or drag the view</span>
-    <kbd id="kF">Space</kbd><span style="font-size:13px;color:var(--muted);align-self:center">throw a snowball, or click</span>
     <kbd id="kN">N</kbd><span style="font-size:13px;color:var(--muted);align-self:center">snow</span></div>
   <div class="meter"><i id="meter"></i></div>
   <div class="turn" aria-label="Turning range"><b id="trange"></b><i id="tyaw"></i></div>
@@ -4427,8 +4426,9 @@ function rayHit(eye, d) {
   }
   return [eye[0] + d[0] * 40, eye[1] + d[1] * 40, eye[2] + d[2] * 40];
 }
+const SNOWBALLS = false; // the team dropped snowball throwing
 function throwAt(cx, cy) {
-  if (!cam || !DEPTH) return;
+  if (!SNOWBALLS || !cam || !DEPTH) return;
   const x = (cx / innerWidth) * 2 - 1, y = 1 - (cy / innerHeight) * 2;
   const d = [0, 1, 2].map(k => cam.f[k] + cam.r[k] * x * cam.th + cam.u[k] * y * cam.tv);
   const n = Math.hypot(...d); for (let k = 0; k < 3; k++) d[k] /= n;

@@ -150,8 +150,8 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 <div class="wrap split">
  <div class="prose">
   <h2>What if it snowed on campus?</h2>
-  <p>Christmas is less than two weeks away, finals are almost over, and everyone on campus is ready for the holidays. There is just one problem: this is Berkeley. We get sun, fog, and the occasional atmospheric river, but snow on campus? Maybe a dusting on the hills once a decade. So we decided to stop waiting for the weather and make our own white Christmas: Doe Library, Memorial Glade and the Greek Theatre under fresh snow, and not as a flat filter on a photo, but as a place you can actually step into.</p>
-  <p>So we built a snowy map of campus. Click a landmark and it opens that spot in winter. At Doe Library you can walk up the steps in a snowfall, turn your head and throw snowballs that splat against the columns. On Memorial Glade you can stand in the middle of the lawn and look all the way around in 360°, flipping between the real day we filmed and the snowy version.</p>
+  <p>Christmas is less than two weeks away, finals are almost over, and the whole campus is ready for the holidays. There is just one problem: this is Berkeley. We get sun, fog, and the occasional atmospheric river, but snow on campus? Maybe a dusting on the hills once a decade. So we decided to stop waiting for the weather and make our own white Christmas: Doe Library, Memorial Glade and the Greek Theatre under fresh snow, and not as a flat filter on a photo, but as a place you can actually step into.</p>
+  <p>So we built a snowy map of campus. Click a landmark and it opens that spot in winter. At Doe Library you can walk up the steps in a snowfall and turn your head to look around. On Memorial Glade you can stand in the middle of the lawn and look all the way around in 360°, flipping between the real day we filmed and the snowy version.</p>
   <p>Everything comes from ordinary inputs: a single photo for each walk, and one 87-second video shot on a phone for the 360. No 3D scanner, no game engine, no hand-modelled buildings.</p>
  </div>
  <figure>
@@ -172,8 +172,8 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
  </a>
  <div class="g3" style="margin-top:28px">
   <article class="demo">
-   <img src="media/doe-snowballs.jpg" alt="Snowballs flying at the Doe Library facade" loading="lazy">
-   <div><span class="tag">From one photo</span><h3>Walk up the Doe Library steps</h3><p>W/S to walk about 10 m, drag to look, click or Space to throw snowballs.</p><a class="btn" href="demo/walk/">Open the walk</a></div>
+   <img src="media/doe-walk-card.jpg" alt="The snowy steps of Doe Library" loading="lazy">
+   <div><span class="tag">From one photo</span><h3>Walk up the Doe Library steps</h3><p>W/S to walk about 10 m, drag to look around.</p><a class="btn" href="demo/walk/">Open the walk</a></div>
   </article>
   <article class="demo">
    <img src="media/doe360-views.jpg" alt="Two views from the snowy 360 of Memorial Glade" style="object-position:50% 20%" loading="lazy">
@@ -197,10 +197,9 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
  <div class="prose">
   <h2>How this is done today, and what we added</h2>
   <p>There are two common ways to "see a place in snow". You can <b>edit the image</b>: snow filters, or diffusion models such as FLUX Kontext and Stable Diffusion that repaint a photo. The result can look great, but it is still a single flat picture: move the camera and there is nothing there. Or you can <b>build the 3D scene</b>: photogrammetry, NeRFs and Gaussian splats can re-render a place from new viewpoints, and methods like Instruct-NeRF2NeRF can even restyle them. Those need many carefully shot photos, a GPU and hours of training, and on our footage (one sunny orbit of Doe) our splat attempt came out smeared and full of floaters.</p>
-  <p>Our project sits in between. It is closest to "3D photo" work that lifts a single image into a layered depth mesh, such as Tour Into the Picture, Facebook 3D Photos and 3D Photo Inpainting, and to how Street View stitches many shots into one panorama. What we add is putting these together into something you can <b>walk around and play in</b>, with the snow as part of the 3D scene rather than painted on top:</p>
+  <p>Our project sits in between. It is closest to "3D photo" work that lifts a single image into a layered depth mesh, such as Tour Into the Picture, Facebook 3D Photos and 3D Photo Inpainting, and to how Street View stitches many shots into one panorama. What we add is putting these together into something you can <b>walk around in</b>, with the snow as part of the 3D scene rather than painted on top:</p>
   <ul>
-   <li>falling snow and snowballs that respect the scene's depth (a flake passes behind a lamp post, a snowball lands on the step it hits);</li>
-   <li>snowballs lit by the photo's own brightness around them, so one in the shade of the portico comes out darker and bluer;</li>
+   <li>falling snow that respects the scene's depth, so a flake passes behind a lamp post instead of being pasted over it;</li>
    <li>a 360 that is not taken with a 360 camera: we re-project a walking phone video into one panorama using structure from motion plus monocular depth, which is Project 4's mosaics generalised from rotation to full 3D;</li>
    <li>snow placed by geometry (up-facing surfaces from depth normals, the ground plane from the camera poses), not by a 2D style transfer.</li>
   </ul>
@@ -213,7 +212,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
    <tr><td>Single-image 3D photo (Facebook 3D Photos, 3D Photo Inpainting)</td><td>1 photo</td><td>A few cm of parallax</td><td class="n">No effects</td><td>Seconds</td></tr>
    <tr><td>NeRF / Gaussian splat (+ Instruct-NeRF2NeRF)</td><td>100+ photos, GPU</td><td class="y">Freely, if well covered</td><td>Restyled texture</td><td>Hours</td></tr>
    <tr><td>Street View style panorama</td><td>360 camera</td><td class="n">Jump between spots</td><td class="n">No</td><td>Special camera</td></tr>
-   <tr class="us"><td>Ours, photo walk</td><td>1 photo</td><td>About 10 m forward, limited turning</td><td class="y">Yes: flakes and snowballs</td><td>About 30 s on a laptop CPU</td></tr>
+   <tr class="us"><td>Ours, photo walk</td><td>1 photo</td><td>About 10 m forward, limited turning</td><td class="y">Yes: falling snow</td><td>About 30 s on a laptop CPU</td></tr>
    <tr class="us"><td>Ours, 360 walk</td><td>1 phone video</td><td>Full 360°, about 1.5 m steps</td><td class="y">Yes, placed by geometry</td><td>No GPU needed</td></tr>
   </tbody>
  </table>
@@ -258,7 +257,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
   <div class="step"><div><b>Estimate depth</b><span>Depth Anything V2 gives relative depth for every pixel. Two hand-picked anchors (steps about 15 m away, facade about 28 m) turn it into metres.</span></div></div>
   <div class="step"><div><b>Build a front mesh that tears</b><span>Each pixel becomes a 3D vertex at its depth. Triangles that span a big depth jump are dropped, so lamp posts come away from the wall instead of stretching into it.</span></div></div>
   <div class="step"><div><b>Add a background layer behind it</b><span>A smooth second layer sits just behind, with the lamp posts removed and inpainted. The z-buffer shows it only through the front layer's holes, so you see what was "behind" things.</span></div></div>
-  <div class="step"><div><b>Render, walk and play in WebGL2</b><span>The GPU re-projects every vertex with its own depth each frame, so parallax comes for free. Snowflakes and snowballs live in the same 3D space.</span></div></div>
+  <div class="step"><div><b>Render and walk in WebGL2</b><span>The GPU re-projects every vertex with its own depth each frame, so parallax comes for free. Snowflakes live in the same 3D space.</span></div></div>
  </div>
  <div class="g5">
   <figure><img src="media/orig.jpg" alt="Snowy photo of Doe Library" loading="lazy"><figcaption>1. Input photo</figcaption></figure>
@@ -268,16 +267,10 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
   <figure><img src="media/composite.jpg" alt="Both layers composited" loading="lazy"><figcaption>5. Both together</figcaption></figure>
  </div>
 
- <div class="split" style="margin-top:48px">
-  <div class="prose">
-   <h3>Snow that belongs to the scene</h3>
-   <p>Because the scene has depth, the effects can too. Flakes pass behind lamp posts. Snowballs fly to the 3D point you click, are lit by the photo's own brightness around them, and stick where they land.</p>
-   <p>The catch: one photo only covers about 62°, so you can only turn a little before running out of picture. That limit is what pushed us to a full 360.</p>
-  </div>
-  <figure>
-   <video src="media/doe-snowballs.mp4" poster="media/doe-snowballs.jpg" controls muted loop playsinline preload="none"></video>
-   <figcaption>Snowballs at Doe: depth-tested, lit by the photo around them, and left stuck where they land.</figcaption>
-  </figure>
+ <div class="prose" style="margin-top:48px">
+  <h3>Snow that belongs to the scene</h3>
+  <p>Because the scene has depth, the snow can too: flakes fall in the same 3D space as the steps and pass behind the lamp posts instead of being pasted over them.</p>
+  <p>The catch: one photo only covers about 62°, so you can only turn a little before running out of picture. That limit is what pushed us to a full 360.</p>
  </div>
 </div>
 </section>
@@ -318,7 +311,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 <div class="wrap">
  <h2 id="video">Results</h2>
  <div class="frame" style="margin:0 0 10px"><iframe src="https://drive.google.com/file/d/1Zn8-lLWKEmDAY8EyDUsqVIazhkoMBJOF/preview" title="Demo video: White Christmas in Berkeley" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
- <p class="mute" style="font-size:14px;margin-bottom:28px">Demo video: the campus map, the Doe Library walk with snowballs, and the 360 of Memorial Glade. <a href="https://drive.google.com/file/d/1Zn8-lLWKEmDAY8EyDUsqVIazhkoMBJOF/view">Open it on Google Drive</a> if it doesn't play here.</p>
+ <p class="mute" style="font-size:14px;margin-bottom:28px">Demo video: the campus map, the Doe Library walk, and the 360 of Memorial Glade. <a href="https://drive.google.com/file/d/1Zn8-lLWKEmDAY8EyDUsqVIazhkoMBJOF/view">Open it on Google Drive</a> if it doesn't play here.</p>
  <div class="g2">
   <figure><video src="media/doe-walk.mp4" poster="media/hero.jpg" controls muted loop playsinline preload="none"></video><figcaption>Doe Library walk: walking up the steps, turning and backing up. Note how the near lamp post slides faster than the facade.</figcaption></figure>
   <figure><video src="media/greek-walk.mp4" poster="media/greek-walk.jpg" controls muted loop playsinline preload="none"></video><figcaption>Greek Theatre: one Creative Commons photo, levelled with a homography (the stage columns set a 14.6° tilt), snow from depth normals, and a walk down the aisle.</figcaption></figure>
