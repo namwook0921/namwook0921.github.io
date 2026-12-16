@@ -1,0 +1,100 @@
+[
+ {
+  "name": "campanile",
+  "short": "Campanile",
+  "icon": "campanile"
+ },
+ {
+  "name": "doe",
+  "short": "Doe Library",
+  "icon": "library"
+ },
+ {
+  "name": "evans",
+  "short": "Evans Hall",
+  "icon": "evans"
+ },
+ {
+  "name": "sather",
+  "title": "Sather Gate",
+  "lat": 37.87029,
+  "lng": -122.25955,
+  "icon": "gate",
+  "blurb": "The 1910 bronze gate between Sproul Plaza and the heart of campus."
+ },
+ {
+  "name": "mlk",
+  "title": "MLK Student Union",
+  "short": "MLK Union",
+  "lat": 37.86906,
+  "lng": -122.25985,
+  "icon": "union",
+  "blurb": "Lower Sproul, home of the Bear's Lair and the ASUC."
+ },
+ {
+  "name": "gateway",
+  "title": "Gateway",
+  "lat": 37.8744,
+  "lng": -122.264,
+  "icon": "gateway",
+  "blurb": "The new home of Computing, Data Science, and Society on Hearst Ave."
+ },
+ {
+  "name": "vlsb",
+  "title": "Valley Life Sciences",
+  "short": "VLSB",
+  "lat": 37.8716,
+  "lng": -122.2622,
+  "icon": "dino",
+  "blurb": "Say hi to the T. rex in the atrium."
+ },
+ {
+  "name": "stadium",
+  "title": "Memorial Stadium",
+  "lat": 37.871,
+  "lng": -122.2506,
+  "icon": "stadium",
+  "blurb": "Cal football, tucked into the hills on the Hayward Fault."
+ },
+ {
+  "name": "glade",
+  "title": "Memorial Glade",
+  "lat": 37.8735,
+  "lng": -122.2607,
+  "icon": "glade",
+  "blurb": "The big lawn in front of Doe, perfect for a snowman."
+ },
+ {
+  "name": "rsf",
+  "title": "Recreational Sports Facility",
+  "short": "RSF",
+  "lat": 37.8684,
+  "lng": -122.263,
+  "icon": "gym",
+  "blurb": "Cal's main gym on Bancroft Way."
+ },
+ {
+  "name": "greek",
+  "title": "Greek Theatre",
+  "lat": 37.8738,
+  "lng": -122.2543,
+  "icon": "greek",
+  "blurb": "The 1903 open-air amphitheater in the eucalyptus."
+ },
+ {
+  "name": "wheeler",
+  "title": "Wheeler Hall",
+  "lat": 37.8712,
+  "lng": -122.2593,
+  "icon": "hall",
+  "blurb": "Beaux-Arts lecture hall facing the Campanile Way."
+ },
+ {
+  "name": "soda",
+  "title": "Soda Hall",
+  "lat": 37.87565,
+  "lng": -122.25877,
+  "icon": "soda",
+  "blurb": "Home of EECS, just across Hearst Ave."
+ }
+]

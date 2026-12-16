@@ -1,0 +1,223 @@
+[
+ {
+  "name": "campanile",
+  "title": "Top of the Campanile",
+  "lat": 37.87208,
+  "lng": -122.25784,
+  "credit": {
+   "author": "Daniel Koenig",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:University_of_California,_Berkeley.jpg"
+  },
+  "hfov": 265.32,
+  "f": 1273.2395447351628,
+  "width": 5896,
+  "height": 823,
+  "horizon": 411.5,
+  "key": 0.8592877388000488
+ },
+ {
+  "name": "doe",
+  "title": "Doe Library from Memorial Glade",
+  "lat": 37.87285,
+  "lng": -122.25935,
+  "credit": {
+   "author": "Daniel L. Lu (user:dllu)",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_dllu.jpg"
+  },
+  "hfov": 115.57999999999998,
+  "f": 2864.7889756541163,
+  "width": 5779,
+  "height": 2024,
+  "horizon": 1011.5,
+  "key": 1.0
+ },
+ {
+  "name": "evans",
+  "title": "Evans Hall, looking west",
+  "lat": 37.87365,
+  "lng": -122.2577,
+  "credit": {
+   "author": "S\u00f8ren Fuglede J\u00f8rgensen",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Evans_Hall_panorama.jpg"
+  },
+  "hfov": 144.88000000000002,
+  "f": 2148.591731740587,
+  "width": 5433,
+  "height": 1271,
+  "horizon": 636.0,
+  "key": 1.0
+ },
+ {
+  "name": "hills",
+  "title": "Grizzly Peak overlook",
+  "lat": 37.882,
+  "lng": -122.236,
+  "credit": {
+   "author": "Falcorian",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Berkeley-San_Francisco-Oakland--Sunset-Panorama.jpg"
+  },
+  "hfov": 144.88000000000002,
+  "f": 2148.591731740587,
+  "width": 5433,
+  "height": 1293,
+  "horizon": 646.5,
+  "key": 0.3339947462081909
+ },
+ {
+  "name": "bart",
+  "title": "North Berkeley BART",
+  "lat": 37.87404,
+  "lng": -122.2834,
+  "credit": {
+   "author": "Pi.1415926535",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:North_Berkeley_station_entrance_panorama,_March_2018.jpg"
+  },
+  "hfov": 174.73333333333332,
+  "f": 859.4366926962349,
+  "width": 2621,
+  "height": 1081,
+  "horizon": 540.0,
+  "key": 0.9365307092666626
+ },
+ {
+  "name": "sather",
+  "title": "Sather Gate",
+  "lat": 37.87029,
+  "lng": -122.25955,
+  "credit": {
+   "author": "Daderot",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sather_Gate_-_University_of_California,_Berkeley_-_DSC04925.JPG"
+  },
+  "hfov": 82.91666666666666,
+  "f": 2200.1579333023615,
+  "width": 3184,
+  "height": 1852,
+  "horizon": 925.5,
+  "key": 1.0
+ },
+ {
+  "name": "mlk",
+  "title": "MLK Student Union",
+  "lat": 37.86906,
+  "lng": -122.25985,
+  "credit": {
+   "author": "Sevgonlernassau",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Back_of_Martin_Luther_King,_Jr_Student_Union.jpg"
+  },
+  "hfov": 82.91015625,
+  "f": 1173.417564427926,
+  "width": 1698,
+  "height": 1111,
+  "horizon": 555.0,
+  "key": 0.9545852541923523
+ },
+ {
+  "name": "vlsb",
+  "title": "Valley Life Sciences Building",
+  "lat": 37.8716,
+  "lng": -122.2622,
+  "credit": {
+   "author": "Daderot",
+   "license": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Valley_Life_Sciences_Building_exterior_-_University_of_California,_Berkeley_-_DSC04676.JPG"
+  },
+  "hfov": 82.91666666666666,
+  "f": 2200.1579333023615,
+  "width": 3184,
+  "height": 1853,
+  "horizon": 926.5,
+  "key": 1.0
+ },
+ {
+  "name": "stadium",
+  "title": "California Memorial Stadium",
+  "lat": 37.871,
+  "lng": -122.2506,
+  "credit": {
+   "author": "Rybkovich",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:California_memorial_stadium_view_from_the_north.jpg"
+  },
+  "hfov": 82.91666666666666,
+  "f": 2200.1579333023615,
+  "width": 3184,
+  "height": 1563,
+  "horizon": 781.5,
+  "key": 1.0
+ },
+ {
+  "name": "glade",
+  "title": "Memorial Glade",
+  "lat": 37.8735,
+  "lng": -122.2607,
+  "credit": {
+   "author": "Louis H. G.",
+   "license": "CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Memorial_Glade,_July_2018.jpg"
+  },
+  "hfov": 82.91666666666666,
+  "f": 2200.1579333023615,
+  "width": 3184,
+  "height": 1848,
+  "horizon": 924.0,
+  "key": 1.0
+ },
+ {
+  "name": "greek",
+  "title": "Hearst Greek Theatre",
+  "lat": 37.8738,
+  "lng": -122.2543,
+  "credit": {
+   "author": "BrokenSphere",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hearst_Greek_Theatre_west_entrance.JPG"
+  },
+  "hfov": 82.96654929577466,
+  "f": 1301.7601105372303,
+  "width": 1885,
+  "height": 1232,
+  "horizon": 616.0,
+  "key": 1.0
+ },
+ {
+  "name": "wheeler",
+  "title": "Wheeler Hall",
+  "lat": 37.8712,
+  "lng": -122.2593,
+  "credit": {
+   "author": "Bob Collowan",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Wheeler_Hall,_University_of_California,_Berkeley.jpg"
+  },
+  "hfov": 82.91012838801713,
+  "f": 2008.2170719335352,
+  "width": 2906,
+  "height": 1708,
+  "horizon": 854.5,
+  "key": 1.0
+ },
+ {
+  "name": "soda",
+  "title": "Soda Hall",
+  "lat": 37.87565,
+  "lng": -122.25877,
+  "credit": {
+   "author": "BrokenSphere",
+   "license": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Soda_Hall_exterior_1.JPG"
+  },
+  "hfov": 82.94956140350877,
+  "f": 2090.1500366372434,
+  "width": 3026,
+  "height": 1980,
+  "horizon": 990.0,
+  "key": 1.0
+ }
+]
