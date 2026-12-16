@@ -198,6 +198,65 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
    <li>snow placed by geometry (up-facing surfaces from depth normals, the ground plane from the camera poses), not by a 2D style transfer.</li>
   </ul>
  </div>
+ <figure style="margin-top:28px">
+<svg viewBox="0 0 1000 274" role="img" aria-label="Flow chart: one photo becomes a depth mesh and a photo walk; a phone video becomes camera poses, then one 360 panorama; overlapping shots are stitched and snowed with FLUX Kontext into map panoramas; all three end up on the snowy campus map." style="width:100%;height:auto;color:#0a2550" font-family="Archivo,system-ui,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="20" y="20" width="165" height="62" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="102.5" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">One photo</text>
+<text x="102.5" y="66.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">Doe steps, Greek Theatre</text>
+<line x1="188" y1="51.0" x2="216" y2="51.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="219" y="20" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="301.5" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Depth per pixel</text>
+<text x="301.5" y="66.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">Depth Anything V2</text>
+<line x1="387" y1="51.0" x2="415" y2="51.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="418" y="20" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="500.5" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Two-layer depth mesh</text>
+<text x="500.5" y="66.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">+ snow in 3D</text>
+<line x1="586" y1="51.0" x2="614" y2="51.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="617" y="20" width="165" height="62" rx="10" fill="#fdb515" stroke="currentColor" stroke-width="1.5"/>
+<text x="699.5" y="48.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Photo walks</text>
+<text x="699.5" y="66.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">Doe, Greek Theatre</text>
+<line x1="785" y1="51.0" x2="823" y2="51.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="20" y="106" width="165" height="62" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="102.5" y="134.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Phone video</text>
+<text x="102.5" y="152.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">walking circle, 87 s</text>
+<line x1="188" y1="137.0" x2="216" y2="137.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="219" y="106" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="301.5" y="134.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Camera poses + depth</text>
+<text x="301.5" y="152.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">COLMAP, SIFT + RANSAC</text>
+<line x1="387" y1="137.0" x2="415" y2="137.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="418" y="106" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="500.5" y="134.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Re-project to one 360</text>
+<text x="500.5" y="152.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">snow placed by geometry</text>
+<line x1="586" y1="137.0" x2="614" y2="137.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="617" y="106" width="165" height="62" rx="10" fill="#fdb515" stroke="currentColor" stroke-width="1.5"/>
+<text x="699.5" y="134.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">360 walk</text>
+<text x="699.5" y="152.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">Memorial Glade</text>
+<line x1="785" y1="137.0" x2="823" y2="137.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="20" y="192" width="165" height="62" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="102.5" y="220.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Overlapping shots</text>
+<text x="102.5" y="238.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">campus spots</text>
+<line x1="188" y1="223.0" x2="216" y2="223.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="219" y="192" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="301.5" y="220.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Cylindrical stitch</text>
+<text x="301.5" y="238.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">Project 4</text>
+<line x1="387" y1="223.0" x2="415" y2="223.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="418" y="192" width="165" height="62" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>
+<text x="500.5" y="220.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Snow edit</text>
+<text x="500.5" y="238.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">FLUX Kontext, Project 5</text>
+<line x1="586" y1="223.0" x2="614" y2="223.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="617" y="192" width="165" height="62" rx="10" fill="#fdb515" stroke="currentColor" stroke-width="1.5"/>
+<text x="699.5" y="220.0" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Map panoramas</text>
+<text x="699.5" y="238.0" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75">one per pin</text>
+<line x1="785" y1="223.0" x2="823" y2="223.0" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="826" y="20" width="154" height="234" rx="12" fill="#003262"/>
+<text x="903.0" y="115.0" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">Snowy</text>
+<text x="903.0" y="136.0" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">campus</text>
+<text x="903.0" y="157.0" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">map</text>
+<text x="903.0" y="185.0" text-anchor="middle" font-size="12" fill="#fdb515">each pin opens one</text>
+</svg>
+ <figcaption>How the project fits together: three kinds of input, three pipelines, and one map that opens all of them. Dashed boxes are inputs, gold boxes are what you can open.</figcaption>
+ </figure>
  <div class="scroll" style="margin-top:26px">
  <table>
   <thead><tr><th>Approach</th><th>Input</th><th>Can you move?</th><th>Snow is 3D?</th><th>Cost</th></tr></thead>
