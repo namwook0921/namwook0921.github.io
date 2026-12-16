@@ -182,10 +182,6 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
    <div><span class="tag">From one photo</span><h3>Walk down into the Greek Theatre</h3><p>The camera descends the aisle to the front of the stage, about 21 m.</p><a class="btn" href="demo/greek/">Open the Greek Theatre</a></div>
   </article>
  </div>
- <div class="frame" id="live">
-  <img src="media/pano-snow.jpg" alt="">
-  <button class="btn red" id="load360" type="button">Load the 360 right here (about 4 MB)</button>
- </div>
 </div>
 </section>
 
@@ -357,10 +353,6 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
  // compare slider
  const c=document.getElementById('cmp'),r=c.querySelector('input');
  const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
- // load 360 inline
- document.getElementById('load360').addEventListener('click',()=>{
-  const f=document.getElementById('live');f.innerHTML='<iframe src="demo/walk360/" title="Memorial Glade 360 demo" allow="fullscreen"></iframe>';
- });
  // hero snow
  const cv=document.getElementById('snow'),x=cv.getContext('2d');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
