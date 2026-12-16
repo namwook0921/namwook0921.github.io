@@ -124,8 +124,6 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 </head>
 <body>
 
-<div class="draftbar">Draft: yellow boxes like <mark class="todo">TODO</mark> are facts we still need to fill in or check before submitting.</div>
-
 <header>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap hero">
@@ -220,7 +218,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
   </tbody>
  </table>
  </div>
- <p class="mute" style="font-size:14px;margin-top:10px"><mark class="todo">Check</mark> the prior-work rows against the papers in the references before submitting; they describe the typical use of each method, not a benchmark we ran.</p>
+ 
 </div>
 </section>
 
@@ -232,7 +230,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
   <p>Data decided most of this project. We used three kinds of input:</p>
   <ul>
    <li><b>Our own phone video</b> of Memorial Glade and Doe Library (<code>IMG_9458.MOV</code>): 87 s, portrait, sunny, filmed while walking a circle about 3 m across and turning. We cut it into 262 frames at 720×1280. Sun glare washes out the right side of the facade, and people walking by had to be masked out.</li>
-   <li><b>A snowy photo of Doe Library's steps</b>, made by editing a campus photo with a diffusion model. It came with snowflakes painted into it, which we had to remove (they look glued to the walls once the camera moves). <mark class="todo">source photo and how the snowy version was made</mark></li>
+   <li><b>A snowy photo of Doe Library's steps</b>, made with a diffusion edit. It started from the Doe Library panorama by Daniel L. Lu on Wikimedia Commons (CC BY-SA 4.0), the same source as the map's Doe pin, and came out of the edit with snowflakes painted into it, which we had to remove (they look glued to the walls once the camera moves).</li>
    <li><b>Creative Commons photos and panoramas</b> from Wikimedia Commons and Flickr for the Greek Theatre and the map pins. These are the weakest link: we found no 360 of the Greek Theatre bowl, and the 218 Flickr results whose licences allow edits are mostly concerts shot from other seats.</li>
   </ul>
   <p>For the Greek Theatre we tried to stitch several photos with SIFT and RANSAC, as in Project 4. None of 34 candidates matched our main photo, so that scene is built from a single image.</p>
@@ -340,7 +338,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 <div class="wrap split">
  <div class="prose">
   <h2>Credits</h2>
-  <p><b>Assets.</b> Greek Theatre photo "Hearst Greek Theatre (Berkeley, CA).JPG" by Sanfranman59, Wikimedia Commons, CC BY-SA 3.0 (levelled, depth-meshed and recoloured; our derivative is shared under the same licence). Map panoramas, all from Wikimedia Commons and re-stitched from simulated shots: Top of the Campanile by <a href="https://commons.wikimedia.org/wiki/File:University_of_California,_Berkeley.jpg">Daniel Koenig</a> (CC BY-SA 4.0), Doe Library from Memorial Glade by <a href="https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_dllu.jpg">Daniel L. Lu (user:dllu)</a> (CC BY-SA 4.0), Evans Hall, looking west by <a href="https://commons.wikimedia.org/wiki/File:Evans_Hall_panorama.jpg">Søren Fuglede Jørgensen</a> (CC BY-SA 3.0), Grizzly Peak overlook by <a href="https://commons.wikimedia.org/wiki/File:Berkeley-San_Francisco-Oakland--Sunset-Panorama.jpg">Falcorian</a> (CC BY-SA 4.0), North Berkeley BART by <a href="https://commons.wikimedia.org/wiki/File:North_Berkeley_station_entrance_panorama,_March_2018.jpg">Pi.1415926535</a> (CC BY-SA 3.0), Sather Gate by <a href="https://commons.wikimedia.org/wiki/File:Sather_Gate_-_University_of_California,_Berkeley_-_DSC04925.JPG">Daderot</a> (CC0), MLK Student Union by <a href="https://commons.wikimedia.org/wiki/File:Back_of_Martin_Luther_King,_Jr_Student_Union.jpg">Sevgonlernassau</a> (CC BY-SA 4.0), Valley Life Sciences Building by <a href="https://commons.wikimedia.org/wiki/File:Valley_Life_Sciences_Building_exterior_-_University_of_California,_Berkeley_-_DSC04676.JPG">Daderot</a> (CC0), California Memorial Stadium by <a href="https://commons.wikimedia.org/wiki/File:California_memorial_stadium_view_from_the_north.jpg">Rybkovich</a> (CC BY-SA 4.0), Memorial Glade by <a href="https://commons.wikimedia.org/wiki/File:Memorial_Glade,_July_2018.jpg">Louis H. G.</a> (CC BY-SA 4.0), Hearst Greek Theatre by <a href="https://commons.wikimedia.org/wiki/File:Hearst_Greek_Theatre_west_entrance.JPG">BrokenSphere</a> (CC BY-SA 3.0), Wheeler Hall by <a href="https://commons.wikimedia.org/wiki/File:Wheeler_Hall,_University_of_California,_Berkeley.jpg">Bob Collowan</a> (CC BY-SA 3.0), Soda Hall by <a href="https://commons.wikimedia.org/wiki/File:Soda_Hall_exterior_1.JPG">BrokenSphere</a> (CC BY-SA 3.0). Leaflet 1.9.4 (BSD-2).</p>
+  <p><b>Assets.</b> Doe Library walk: a snowy diffusion edit of "UCB Doe Memorial Library dllu.jpg" by <a href="https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_dllu.jpg">Daniel L. Lu</a>, CC BY-SA 4.0 (our derivative is shared under the same licence). Greek Theatre photo "Hearst Greek Theatre (Berkeley, CA).JPG" by Sanfranman59, Wikimedia Commons, CC BY-SA 3.0 (levelled, depth-meshed and recoloured; our derivative is shared under the same licence). Map panoramas, all from Wikimedia Commons and re-stitched from simulated shots: Top of the Campanile by <a href="https://commons.wikimedia.org/wiki/File:University_of_California,_Berkeley.jpg">Daniel Koenig</a> (CC BY-SA 4.0), Doe Library from Memorial Glade by <a href="https://commons.wikimedia.org/wiki/File:UCB_Doe_Memorial_Library_dllu.jpg">Daniel L. Lu (user:dllu)</a> (CC BY-SA 4.0), Evans Hall, looking west by <a href="https://commons.wikimedia.org/wiki/File:Evans_Hall_panorama.jpg">Søren Fuglede Jørgensen</a> (CC BY-SA 3.0), Grizzly Peak overlook by <a href="https://commons.wikimedia.org/wiki/File:Berkeley-San_Francisco-Oakland--Sunset-Panorama.jpg">Falcorian</a> (CC BY-SA 4.0), North Berkeley BART by <a href="https://commons.wikimedia.org/wiki/File:North_Berkeley_station_entrance_panorama,_March_2018.jpg">Pi.1415926535</a> (CC BY-SA 3.0), Sather Gate by <a href="https://commons.wikimedia.org/wiki/File:Sather_Gate_-_University_of_California,_Berkeley_-_DSC04925.JPG">Daderot</a> (CC0), MLK Student Union by <a href="https://commons.wikimedia.org/wiki/File:Back_of_Martin_Luther_King,_Jr_Student_Union.jpg">Sevgonlernassau</a> (CC BY-SA 4.0), Valley Life Sciences Building by <a href="https://commons.wikimedia.org/wiki/File:Valley_Life_Sciences_Building_exterior_-_University_of_California,_Berkeley_-_DSC04676.JPG">Daderot</a> (CC0), California Memorial Stadium by <a href="https://commons.wikimedia.org/wiki/File:California_memorial_stadium_view_from_the_north.jpg">Rybkovich</a> (CC BY-SA 4.0), Memorial Glade by <a href="https://commons.wikimedia.org/wiki/File:Memorial_Glade,_July_2018.jpg">Louis H. G.</a> (CC BY-SA 4.0), Hearst Greek Theatre by <a href="https://commons.wikimedia.org/wiki/File:Hearst_Greek_Theatre_west_entrance.JPG">BrokenSphere</a> (CC BY-SA 3.0), Wheeler Hall by <a href="https://commons.wikimedia.org/wiki/File:Wheeler_Hall,_University_of_California,_Berkeley.jpg">Bob Collowan</a> (CC BY-SA 3.0), Soda Hall by <a href="https://commons.wikimedia.org/wiki/File:Soda_Hall_exterior_1.JPG">BrokenSphere</a> (CC BY-SA 3.0). Leaflet 1.9.4 (BSD-2).</p>
  </div>
  <div class="prose">
   <h2>References</h2>
@@ -357,7 +355,6 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
    <li>Black Forest Labs. <a href="https://bfl.ai/models/flux-kontext">FLUX.1 Kontext</a>. 2025.</li>
    <li>Fearing. <a href="https://dl.acm.org/doi/10.1145/344779.344809">Computer Modelling of Fallen Snow</a>. SIGGRAPH 2000.</li>
   </ol>
-  <p class="mute" style="font-size:14px"><mark class="todo">Check each reference and link before submitting.</mark></p>
  </div>
 </div>
 </section>
