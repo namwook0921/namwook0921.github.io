@@ -140,7 +140,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 </header>
 
 <nav aria-label="Sections"><div class="wrap scroll">
- <a href="#idea">The idea</a><a href="#demos">Demos</a><a href="#prior">Prior work</a><a href="#method">Photo walk</a><a href="#pano">360 walk</a><a href="#results">Results</a><a href="#credits">Credits</a>
+ <a href="#idea">The idea</a><a href="#demos">Demos</a><a href="#prior">Prior work</a><a href="#method">Photo walk</a><a href="#flux">Snowy panoramas</a><a href="#pano">360 walk</a><a href="#results">Results</a><a href="#credits">Credits</a>
 </div></nav>
 
 <!-- 1. What are you trying to do? -->
@@ -216,7 +216,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 </section>
 
 <!-- Method A -->
-<section id="method">
+<section id="method" class="dark">
 <div class="wrap">
  <div class="prose">
   <h2>Walking into one photo</h2>
@@ -249,24 +249,36 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 </div>
 </section>
 
+<!-- Map panoramas: stitch + FLUX -->
+<section id="flux">
+<div class="wrap">
+ <div class="prose">
+  <h2>Snowing the map panoramas</h2>
+  <p>Every pin on the map opens a wide panorama. Each one is built in two steps: stitch overlapping shots into one cylindrical panorama, as in Project 4, then repaint it in snow with a diffusion edit (FLUX Kontext), as in Project 5.</p>
+  <p><b>Stitch.</b> On a cylinder, turning the camera is just a horizontal shift, so overlapping shots line up side by side. Below, the Campanile panorama is cut into seven overlapping shots to show this: each coloured box is one shot, and the mixed colours are where neighbours overlap and get blended into one seamless image.</p>
+ </div>
+ <figure style="margin-top:22px"><img src="media/stitch-shots.jpg" alt="Seven overlapping shots from the top of the Campanile" loading="lazy"><figcaption>1. The input shots.</figcaption></figure>
+ <figure style="margin-top:18px"><img src="media/stitch-overlap.jpg" alt="The shots aligned on a cylinder, each tinted a different colour, overlapping their neighbours" loading="lazy"><figcaption>2. Intermediate stitch: the shots aligned on the cylinder before blending, one colour per shot.</figcaption></figure>
+ <div class="prose" style="margin-top:34px">
+  <p><b>Snow.</b> FLUX Kontext edits an image from a short text instruction while keeping its layout, so the buildings stay where they are and only the season changes. We run it on the whole stitched panorama in one pass, so the light and snow cover match from one end to the other.</p>
+ </div>
+ <figure style="margin-top:22px">
+  <div class="cmp"><img src="media/flux-campanile-before.jpg" alt="Stitched panorama from the top of the Campanile on a sunny day" loading="lazy"><div class="top"><img src="media/flux-campanile-after.jpg" alt="The same panorama after the FLUX Kontext snow edit" loading="lazy"></div><div class="bar"></div><span class="l">Before</span><span class="r">FLUX Kontext</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the stitched panorama and the snow edit"></div>
+  <figcaption>3. Before and after FLUX Kontext, top of the Campanile. Drag to compare.</figcaption>
+ </figure>
+ <figure style="margin-top:22px">
+  <div class="cmp"><img src="media/flux-doe-before.jpg" alt="Doe Library panorama on a sunny day" loading="lazy"><div class="top"><img src="media/flux-doe-after.jpg" alt="Doe Library after the FLUX Kontext snow edit" loading="lazy"></div><div class="bar"></div><span class="l">Before</span><span class="r">FLUX Kontext</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the Doe Library panorama and the snow edit"></div>
+  <figcaption>The same edit on Doe Library. Source panoramas by Daniel Koenig and Daniel L. Lu (CC BY-SA 4.0).</figcaption>
+ </figure>
+</div>
+</section>
+
 <!-- Method B -->
 <section id="pano" class="dark">
 <div class="wrap">
  <div class="prose">
   <h2>A full 360 from a phone video</h2>
   <p>A panorama normally needs the camera to rotate about one point; that is what makes Project 4's homographies work. Holding a phone while walking breaks that: our camera moved along a 3 m circle, so neighbouring frames see the scene from different places and a plain mosaic ghosts and doubles. Instead we recover where every frame was taken, give every pixel a depth, and move all of them to one shared viewpoint.</p>
- </div>
- <div class="stats">
-  <div class="stat"><div class="k">201/262</div><div class="lab">frames posed by structure from motion (COLMAP)</div></div>
-  <div class="stat"><div class="k">1.9%</div><div class="lab">median depth error after fitting to the 3D points (90th percentile 9.5%)</div></div>
-  <div class="stat"><div class="k">139</div><div class="lab">frames re-projected into the final 4096×2048 panorama</div></div>
-  <div class="stat"><div class="k">1.45 m</div><div class="lab">assumed phone height that sets the metric scale (1 SfM unit ≈ 2.25 m)</div></div>
- </div>
- <div class="steps">
-  <div class="step"><div><b>Camera poses</b><span>Structure from motion (COLMAP) matches SIFT features across frames, rejects outliers with RANSAC, and recovers where each frame was taken plus a sparse 3D point cloud.</span></div></div>
-  <div class="step"><div><b>Depth in metres</b><span>Monocular depth is only right up to scale and shift, and differs frame to frame. We fit <code>1/z = a·d + b</code> per frame to the SfM points, which puts every frame in the same metric world.</span></div></div>
-  <div class="step"><div><b>Re-project into one panorama</b><span>Every pixel is lifted to 3D with its depth and projected into one equirectangular image seen from the centre of the circle. This is Project 4's mosaic with a homography replaced by full 3D re-projection, so it works even though the camera moved. Person masks (YOLO) and robust blending keep passers-by and ghosts out.</span></div></div>
-  <div class="step"><div><b>Add snow by geometry</b><span>Snow goes where it would really settle: on the ground (found from the camera poses) and on ledges whose depth normals point up. The sky becomes overcast.</span></div></div>
  </div>
  <figure style="margin-top:28px">
   <div class="cmp" id="cmp">
@@ -331,8 +343,8 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 <script>
 {
  // compare slider
- const c=document.getElementById('cmp'),r=c.querySelector('input');
- const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
+ for(const c of document.querySelectorAll('.cmp')){const r=c.querySelector('input');
+  const set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();}
  // hero snow
  const cv=document.getElementById('snow'),x=cv.getContext('2d');
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
