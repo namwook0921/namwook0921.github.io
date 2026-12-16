@@ -190,7 +190,7 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 <div class="wrap">
  <div class="prose">
   <h2>How this is done today, and what we added</h2>
-  <p>There are two common ways to "see a place in snow". You can <b>edit the image</b>: snow filters, or diffusion models such as FLUX Kontext and Stable Diffusion that repaint a photo. The result can look great, but it is still a single flat picture: move the camera and there is nothing there. Or you can <b>build the 3D scene</b>: photogrammetry, NeRFs and Gaussian splats can re-render a place from new viewpoints, and methods like Instruct-NeRF2NeRF can even restyle them. Those need many carefully shot photos, a GPU and hours of training, and on our footage (one sunny orbit of Doe) our splat attempt came out smeared and full of floaters.</p>
+  <p>There are two common ways to "see a place in snow". You can <b>edit the image</b>: snow filters, or diffusion models such as FLUX Kontext and Stable Diffusion that repaint a photo. The result can look great, but it is still a single flat picture: move the camera and there is nothing there. Or you can <b>build the 3D scene</b>: photogrammetry, NeRFs and Gaussian splats can re-render a place from new viewpoints, and methods like Instruct-NeRF2NeRF can even restyle them. Those need many carefully shot photos, a GPU and hours of training.</p>
   <p>Our project sits in between. It is closest to "3D photo" work that lifts a single image into a layered depth mesh, such as Tour Into the Picture, Facebook 3D Photos and 3D Photo Inpainting, and to how Street View stitches many shots into one panorama. What we add is putting these together into something you can <b>walk around in</b>, with the snow as part of the 3D scene rather than painted on top:</p>
   <ul>
    <li>falling snow that respects the scene's depth, so a flake passes behind a lamp post instead of being pasted over it;</li>
@@ -217,21 +217,16 @@ footer{background:#071c3e;color:#b6c4dc;padding:40px 0;font:14px/1.6 Archivo,san
 
 <!-- 8. Data -->
 <section id="data" class="dark">
-<div class="wrap split">
+<div class="wrap">
  <div class="prose">
   <h2>Our data</h2>
-  <p>Data decided most of this project. We used three kinds of input:</p>
+  <p>We used three kinds of input:</p>
   <ul>
-   <li><b>Our own phone video</b> of Memorial Glade and Doe Library (<code>IMG_9458.MOV</code>): 87 s, portrait, sunny, filmed while walking a circle about 3 m across and turning. We cut it into 262 frames at 720×1280. Sun glare washes out the right side of the facade, and people walking by had to be masked out.</li>
-   <li><b>A snowy photo of Doe Library's steps</b>, made with a diffusion edit. It started from the Doe Library panorama by Daniel L. Lu on Wikimedia Commons (CC BY-SA 4.0), the same source as the map's Doe pin, and came out of the edit with snowflakes painted into it, which we had to remove (they look glued to the walls once the camera moves).</li>
-   <li><b>Creative Commons photos and panoramas</b> from Wikimedia Commons and Flickr for the Greek Theatre and the map pins. These are the weakest link: we found no 360 of the Greek Theatre bowl, and the 218 Flickr results whose licences allow edits are mostly concerts shot from other seats.</li>
+   <li><b>Our own phone video</b> of Memorial Glade and Doe Library: 87 s, portrait, filmed while walking a circle about 3 m across and turning. We cut it into 262 frames at 720×1280 and masked out people walking by.</li>
+   <li><b>A snowy photo of Doe Library's steps</b>, made with a diffusion edit of the Doe Library panorama by Daniel L. Lu on Wikimedia Commons (CC BY-SA 4.0), the same source as the map's Doe pin.</li>
+   <li><b>Creative Commons photos and panoramas</b> from Wikimedia Commons for the Greek Theatre and the map pins.</li>
   </ul>
-  <p>For the Greek Theatre we tried to stitch several photos with SIFT and RANSAC, as in Project 4. None of 34 candidates matched our main photo, so that scene is built from a single image.</p>
  </div>
- <figure>
-  <img src="media/auto-matching-failed.jpg" alt="Grid of wrong feature matches between Greek Theatre photos" loading="lazy">
-  <figcaption>Automatic matching on the Greek Theatre photos: stage rigs, crowds, dusk lighting and repeated columns gave confident but wrong matches.</figcaption>
- </figure>
 </div>
 </section>
 
